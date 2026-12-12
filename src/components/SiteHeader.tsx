@@ -14,6 +14,10 @@ import {
 import { ProductId } from '../types';
 import { PRODUCTS_CONFIG } from '../data/products';
 import { ThemeToggle } from './ThemeToggle';
+import { HeaderLights, LogoSantaHat } from './ChristmasDecor';
+import { isChristmasSeason } from '../utils/season';
+
+const CHRISTMAS = isChristmasSeason();
 
 interface SiteHeaderProps {
   onSelectProduct: (id: ProductId) => void;
@@ -158,12 +162,13 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
 
   return (
     <div
-      className={`w-full transition-[padding,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] backdrop-blur-xl backdrop-saturate-150 border-b ${
+      className={`relative w-full transition-[padding,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] backdrop-blur-xl backdrop-saturate-150 border-b ${
         isScrolled
           ? 'bg-white/80 dark:bg-[#0B0F17]/78 border-[#DCE3D9] dark:border-white/10 shadow-[0_10px_30px_-22px_rgba(16,39,29,0.45)] py-1.5'
           : 'bg-white/70 dark:bg-[#0B0F17]/60 border-[#E4E9E1]/50 dark:border-white/[0.04] py-3'
       }`}
     >
+      {CHRISTMAS && <HeaderLights />}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-6">
           {/* Zone 1: Brand Wordmark & Symbol */}
@@ -172,15 +177,20 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
             className="flex items-center whitespace-nowrap shrink-0 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E8B45] rounded-lg py-0.5"
             aria-label="Ravo Labs Homepage"
           >
-            <img
-              src="/assets/aistudio/ravoLabs Green Bubble Logo.png"
-              alt="Ravo Labs"
-              width={150}
-              height={48}
-              className={`h-11 sm:h-12 w-auto object-contain origin-left transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            <span
+              className={`relative inline-block origin-left transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 isScrolled ? 'scale-[0.86]' : 'scale-100'
               }`}
-            />
+            >
+              <img
+                src="/assets/aistudio/ravoLabs Green Bubble Logo.png"
+                alt="Ravo Labs"
+                width={150}
+                height={48}
+                className="h-11 sm:h-12 w-auto object-contain"
+              />
+              {CHRISTMAS && <LogoSantaHat />}
+            </span>
           </a>
 
           {/* Zone 2: Center Navigation Links with Products Dropdown */}

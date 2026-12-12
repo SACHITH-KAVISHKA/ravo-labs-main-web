@@ -19,6 +19,10 @@ import { ContactSection } from './components/ContactSection';
 import { SiteFooter } from './components/SiteFooter';
 import { DemoRequestModal } from './components/DemoRequestModal';
 import { ProductScrollIndicator } from './components/ProductScrollIndicator';
+import { SantaSleigh, Snowfall } from './components/ChristmasDecor';
+import { isChristmasSeason } from './utils/season';
+
+const CHRISTMAS = isChristmasSeason();
 
 function AppContent() {
   const [activeProductId, setActiveProductId] = useState<ProductId>('hr');
@@ -124,7 +128,7 @@ function AppContent() {
         <FAQSection />
 
         {/* 11. Contact and Demo Request Section */}
-        <ContactSection initialProduct={activeProductId} />
+        <ContactSection initialProduct={activeProductId} onOpenDemo={() => handleOpenDemoModal()} />
       </main>
 
       {/* 12. Comprehensive Footer */}
@@ -132,6 +136,13 @@ function AppContent() {
         onSelectProduct={handleExploreProduct}
         onOpenDemo={handleOpenDemoModal}
       />
+
+      {CHRISTMAS && (
+        <>
+          <Snowfall />
+          <SantaSleigh />
+        </>
+      )}
 
       {/* Floating Side Progress Indicator for Product Sections (HR, Fuel, POS) */}
       <ProductScrollIndicator />

@@ -12,6 +12,16 @@ export default defineConfig(() => {
       },
     },
     server: {
+      // Book a demo posts to the ravoHR platform at /hr (same origin in production).
+      // Locally, forward /hr to the Team360 app served by Herd.
+      proxy: {
+        '/hr': {
+          target: process.env.DEMO_API_PROXY ?? 'https://ravohr.test',
+          changeOrigin: true,
+          secure: false,
+          rewrite: (p: string) => p.replace(/^\/hr/, ''),
+        },
+      },
       // HMR is disabled in AI Studio via DISABLE_HMR env var.
       // Do not modify—file watching is disabled to prevent flickering during agent edits.
       hmr: process.env.DISABLE_HMR !== 'true',
