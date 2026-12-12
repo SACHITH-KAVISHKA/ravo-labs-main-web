@@ -22,7 +22,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
         'Food operations require speed at the cash register during morning and lunch peaks, coupled with precise ingredient depletion tracking and cashier shift accountability.',
       recommendedProducts: [
         { name: 'Ravo POS', id: 'pos' as ProductId, color: '#7756D9' },
-        { name: 'Ravo HR', id: 'hr' as ProductId, color: '#278642' }
+        { name: 'ravoHR', id: 'hr' as ProductId, color: '#278642' }
       ],
       benefits: [
         'Rapid touch-order entries with modifier buttons',
@@ -38,7 +38,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
         'Fuel dealers face continuous inventory volatility. Consolidating underground tank dip readings with pump dispenser meters stops stock shrinkage before it impacts margins.',
       recommendedProducts: [
         { name: 'Ravo Fuel', id: 'fuel' as ProductId, color: '#0284C7' },
-        { name: 'Ravo HR', id: 'hr' as ProductId, color: '#278642' }
+        { name: 'ravoHR', id: 'hr' as ProductId, color: '#278642' }
       ],
       benefits: [
         'Live dip and electronic tank capacity tracking',
@@ -49,14 +49,14 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
     {
       icon: Building2,
       title: 'Growing Enterprises',
-      tagline: 'Configurable workforce operations & payroll compliance',
+      tagline: 'Customizable payroll, people and files in one place',
       description:
-        'As organizations scale beyond fifty team members, rigid spreadsheets become error-prone. Ravo HR provides customizable department trees and statutory payroll workflows.',
-      recommendedProducts: [{ name: 'Ravo HR', id: 'hr' as ProductId, color: '#278642' }],
+        'As companies grow, Excel salary sheets and paper employee files become error-prone. ravoHR brings people, attendance, leave and payroll into one system, with every change recorded in the audit log.',
+      recommendedProducts: [{ name: 'ravoHR', id: 'hr' as ProductId, color: '#278642' }],
       benefits: [
-        'Centralized encrypted employee document vault',
-        'Custom approval chains for leave and overtime requests',
-        'Statutory deduction formulas (EPF, ETF, APIT compliance)'
+        'Encrypted employee files with document checklists',
+        'Two-person approval and locked months on every payroll',
+        'Your own contribution and tax rules, with Sri Lankan EPF, ETF and APIT built in'
       ]
     }
   ];
@@ -75,7 +75,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
           <span className="text-xs font-bold uppercase tracking-wider text-[#2E8B45] dark:text-[#65C94B] mb-3 block">
             Target Industry Workflows
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#10271D] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#10271D] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
             How Ravo products solve real-world industry challenges.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#566359] dark:text-[#94A3B8] leading-relaxed">

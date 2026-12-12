@@ -149,8 +149,296 @@ html.dark body {
   transform: scale(0.98);
 }
 
+/* ===== ravoHR pricing ===== */
+
+/* Ambient field: faint dot grid plus a slow drifting spotlight (transform only) */
+.pricing-ambient {
+  background-image: radial-gradient(rgba(39, 134, 66, 0.14) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, #000 30%, transparent 80%);
+}
+.pricing-ambient::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: 15%;
+  width: 60%;
+  height: 70%;
+  background: radial-gradient(closest-side, rgba(101, 201, 75, 0.16), transparent);
+  filter: blur(20px);
+  animation: pricingDrift 18s var(--ease-smooth) infinite alternate;
+}
+html.dark .pricing-ambient {
+  background-image: radial-gradient(rgba(101, 201, 75, 0.10) 1px, transparent 1px);
+}
+@keyframes pricingDrift {
+  from { transform: translate3d(-8%, 0, 0) scale(1); }
+  to { transform: translate3d(12%, 6%, 0) scale(1.08); }
+}
+
+/* Cursor-following glow for interactive cards (pricing, bento). Position set by trackPointer(). */
+.spotlight-layer {
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(46, 139, 69, 0.10), transparent 65%);
+}
+html.dark .spotlight-layer {
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 0%), rgba(101, 201, 75, 0.11), transparent 65%);
+}
+@media (hover: none) {
+  .spotlight-layer { display: none; }
+}
+
+/* Swap-in for changing figures: starts partly visible, settles with expo ease */
+@keyframes priceSwap {
+  from { opacity: 0.35; transform: translateY(4px); filter: blur(2px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+.price-swap {
+  animation: priceSwap 320ms var(--ease-out-expo) both;
+}
+
+/* Team size slider */
+.pricing-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #278642 0%, #278642 var(--fill, 0%), #E4E9E1 var(--fill, 0%), #E4E9E1 100%);
+  cursor: pointer;
+}
+html.dark .pricing-range {
+  background: linear-gradient(to right, #65C94B 0%, #65C94B var(--fill, 0%), #1A3D27 var(--fill, 0%), #1A3D27 100%);
+}
+.pricing-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 2px solid #278642;
+  box-shadow: 0 2px 6px rgba(16, 39, 29, 0.25);
+  transition: transform 150ms var(--ease-out-expo);
+}
+.pricing-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 2px solid #278642;
+  box-shadow: 0 2px 6px rgba(16, 39, 29, 0.25);
+}
+.pricing-range:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+.pricing-range:focus-visible {
+  outline: 2px solid #2E8B45;
+  outline-offset: 4px;
+}
+
+/* Desktop nav: sliding active-section indicator */
+.nav-indicator {
+  transition: transform 350ms var(--ease-out-expo), width 350ms var(--ease-out-expo), opacity 200ms ease;
+}
+
+/* ===== Site-wide motion system ===== */
+
+/* Hero entrance: one orchestrated sequence on first paint. Delay via --d. */
+@keyframes heroEnter {
+  from { opacity: 0; transform: translateY(14px); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+.hero-enter {
+  animation: heroEnter 760ms var(--ease-out-expo) both;
+  animation-delay: var(--d, 0ms);
+}
+
+/* Hero ambient aurora: two slow drifting light fields + masked grid */
+@keyframes auroraA {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-6%, 8%, 0) scale(1.12); }
+}
+@keyframes auroraB {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to { transform: translate3d(8%, -6%, 0) scale(0.95); }
+}
+.aurora-a { animation: auroraA 22s var(--ease-smooth) infinite alternate; }
+.aurora-b { animation: auroraB 26s var(--ease-smooth) infinite alternate; }
+.hero-grid-mask {
+  mask-image: radial-gradient(ellipse 75% 65% at 60% 35%, #000 25%, transparent 78%);
+}
+
+/* Hero pointer depth: layers move by --px/--py (set by trackParallax) times their own depth */
+.parallax-layer {
+  transform: translate3d(calc(var(--px, 0) * var(--depth, 6px)), calc(var(--py, 0) * var(--depth, 6px)), 0);
+  transition: transform 600ms var(--ease-out-expo);
+}
+
+/* Mobile drawer: staggered link reveal */
+@keyframes drawerItem {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.drawer-item {
+  animation: drawerItem 420ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 45ms + 60ms);
+}
+
+/* Bento micro-UI loops (all paused under reduced motion) */
+@keyframes stepFill {
+  0% { transform: scaleX(0); }
+  70%, 100% { transform: scaleX(1); }
+}
+.step-fill { transform-origin: left center; animation: stepFill 4.8s var(--ease-out-expo) infinite; }
+
+@keyframes softPulse {
+  0%, 100% { opacity: 0.55; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+.soft-pulse { animation: softPulse 2.4s var(--ease-smooth) infinite; }
+
+/* Themed browser surfaces */
+::selection { background: rgba(46, 139, 69, 0.22); }
+html.dark ::selection { background: rgba(101, 201, 75, 0.30); color: #F8FAFC; }
+input, textarea { caret-color: #278642; }
+html.dark input, html.dark textarea { caret-color: #65C94B; }
+@media (pointer: fine) {
+  button, a { -webkit-tap-highlight-color: transparent; }
+}
+
 /* Accessible prefers-reduced-motion overrides */
+/* Book a demo — one question at a time.
+   The card floats gently (a slow translateY bob), each question slides in from
+   the side it came from, answers stagger in, a chosen answer pops, and the
+   "Almost done!" tag springs in. Transform/opacity/filter only. */
+.demo-float {
+  animation: demoFloat 6s ease-in-out infinite;
+  will-change: transform;
+}
+.demo-float:focus-within { animation-play-state: paused; }
+@keyframes demoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.demo-step-forward { animation: demoStepForward 520ms var(--ease-out-expo) both; }
+.demo-step-back { animation: demoStepBack 520ms var(--ease-out-expo) both; }
+@keyframes demoStepForward {
+  from { opacity: 0; transform: translateX(32px) scale(0.98); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes demoStepBack {
+  from { opacity: 0; transform: translateX(-32px) scale(0.98); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+
+.demo-option-in {
+  animation: demoOptionIn 480ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 60ms + 120ms);
+}
+@keyframes demoOptionIn {
+  from { opacity: 0; transform: translateY(12px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.demo-pop { animation: demoPop 360ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes demoPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+.demo-badge-pop { display: inline-block; animation: demoBadgePop 520ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+@keyframes demoBadgePop {
+  from { opacity: 0; transform: scale(0.6) rotate(-8deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.demo-success-pop { animation: demoBadgePop 640ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+/* Book a demo — sending and done, after the reel: each answer gets a tick in
+   turn, then a short bar fills, a big green tick lands and the inbox copy slides up. */
+.demo-row-in {
+  animation: demoOptionIn 420ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--i, 0) * 170ms + 80ms);
+}
+.demo-tick {
+  animation: demoTick 420ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: calc(var(--i, 0) * 170ms + 260ms);
+}
+@keyframes demoTick {
+  from { opacity: 0; transform: scale(0.3) rotate(-25deg); }
+  to { opacity: 1; transform: none; }
+}
+.demo-bar-fill { animation: demoBarFill 700ms var(--ease-out-expo) both; }
+@keyframes demoBarFill {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.demo-check-circle {
+  animation: demoBadgePop 620ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: 200ms;
+}
+.demo-check-mark {
+  animation: demoTick 460ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation-delay: 480ms;
+}
+.demo-inbox-in {
+  animation: demoInboxIn 640ms var(--ease-out-expo) both;
+  animation-delay: 750ms;
+}
+@keyframes demoInboxIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Christmas (1 Dec – 6 Jan, see utils/season.ts) */
+/* Santa's sleigh crosses the screen in 14s, then rests off-screen until the next pass. */
+.xmas-flight { animation: xmasFly 34s linear infinite; animation-delay: 2.5s; transform: translateX(-110%); will-change: transform; }
+@keyframes xmasFly {
+  0% { transform: translateX(-110%); }
+  42% { transform: translateX(calc(100vw + 10%)); }
+  100% { transform: translateX(calc(100vw + 10%)); }
+}
+.xmas-bob { animation: xmasBob 3.2s ease-in-out infinite; }
+@keyframes xmasBob {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-22px) rotate(1deg); }
+}
+/* Snow */
+.xmas-flake {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(84, 116, 140, 0.45);
+  opacity: 0.9;
+  animation-name: xmasSnow;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes xmasSnow {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(var(--drift, 0px), 105vh, 0); }
+}
+
+/* Header lights twinkle; the logo hat gives a small jiggle on hover */
+.xmas-bulb { animation: xmasTwinkle 1.8s ease-in-out infinite; box-shadow: 0 3px 8px -2px currentColor; }
+@keyframes xmasTwinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.xmas-hat { transform: rotate(-16deg); transform-origin: 30% 90%; transition: transform 400ms var(--ease-out-expo); }
+@media (hover: hover) {
+  a:hover .xmas-hat { transform: rotate(-24deg) translateY(-2px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .xmas-flight,
+  .xmas-snow {
+    display: none !important;
+  }
+  .xmas-bulb {
+    animation: none !important;
+  }
   *,
   *::before,
   *::after {
@@ -159,6 +447,39 @@ html.dark body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+
+  .pricing-ambient::before,
+  .aurora-a,
+  .aurora-b,
+  .step-fill,
+  .soft-pulse {
+    animation: none !important;
+  }
+
+  .step-fill { transform: scaleX(1) !important; }
+
+  .hero-enter,
+  .drawer-item,
+  .demo-float,
+  .demo-step-forward,
+  .demo-step-back,
+  .demo-option-in,
+  .demo-pop,
+  .demo-badge-pop,
+  .demo-success-pop,
+  .demo-row-in,
+  .demo-tick,
+  .demo-bar-fill,
+  .demo-check-circle,
+  .demo-check-mark,
+  .demo-inbox-in {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .parallax-layer { transform: none !important; }
 
   .reveal-init {
     opacity: 1 !important;

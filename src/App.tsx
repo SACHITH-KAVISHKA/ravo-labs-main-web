@@ -13,11 +13,16 @@ import { SolutionsSection } from './components/SolutionsSection';
 import { HowItWorks } from './components/HowItWorks';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { ProductRoadmap } from './components/ProductRoadmap';
+import { PricingSection } from './components/PricingSection';
 import { FAQSection } from './components/FAQSection';
 import { ContactSection } from './components/ContactSection';
 import { SiteFooter } from './components/SiteFooter';
 import { DemoRequestModal } from './components/DemoRequestModal';
 import { ProductScrollIndicator } from './components/ProductScrollIndicator';
+import { SantaSleigh, Snowfall } from './components/ChristmasDecor';
+import { isChristmasSeason } from './utils/season';
+
+const CHRISTMAS = isChristmasSeason();
 
 function AppContent() {
   const [activeProductId, setActiveProductId] = useState<ProductId>('hr');
@@ -34,6 +39,8 @@ function AppContent() {
         setActiveProductId('fuel');
       } else if (hash === 'pos' || hash === 'product-pos') {
         setActiveProductId('pos');
+      } else if (hash === 'pricing') {
+        setActiveProductId('hr');
       }
     };
 
@@ -94,7 +101,7 @@ function AppContent() {
         {/* 5. Why Ravo Labs / Company Value Proposition */}
         <WhyRavo />
 
-        {/* 6. Individual Ravo HR, Ravo Fuel, and Ravo POS Feature Sections */}
+        {/* 6. Individual ravoHR, Ravo Fuel, and Ravo POS Feature Sections */}
         <HRFeatureSection onOpenDemo={() => handleOpenDemoModal('hr')} />
         <FuelFeatureSection onOpenDemo={() => handleOpenDemoModal('fuel')} />
         <POSFeatureSection onOpenDemo={() => handleOpenDemoModal('pos')} />
@@ -114,11 +121,14 @@ function AppContent() {
         {/* 10. Product Availability and Roadmap */}
         <ProductRoadmap />
 
+        {/* ravoHR Pricing */}
+        <PricingSection onOpenDemo={() => handleOpenDemoModal('hr')} />
+
         {/* 10. Frequently Asked Questions */}
         <FAQSection />
 
         {/* 11. Contact and Demo Request Section */}
-        <ContactSection initialProduct={activeProductId} />
+        <ContactSection initialProduct={activeProductId} onOpenDemo={() => handleOpenDemoModal()} />
       </main>
 
       {/* 12. Comprehensive Footer */}
@@ -126,6 +136,13 @@ function AppContent() {
         onSelectProduct={handleExploreProduct}
         onOpenDemo={handleOpenDemoModal}
       />
+
+      {CHRISTMAS && (
+        <>
+          <Snowfall />
+          <SantaSleigh />
+        </>
+      )}
 
       {/* Floating Side Progress Indicator for Product Sections (HR, Fuel, POS) */}
       <ProductScrollIndicator />

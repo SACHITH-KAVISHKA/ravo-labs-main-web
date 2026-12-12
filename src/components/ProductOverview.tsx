@@ -40,7 +40,7 @@ export const ProductOverview: React.FC<ProductOverviewProps> = ({
           <span className="text-xs font-bold uppercase tracking-wider text-[#2E8B45] dark:text-[#65C94B] mb-3 block">
             The Ravo Product Family
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#10271D] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#10271D] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
             Three focused systems. One vision for better business.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#566359] dark:text-[#94A3B8] leading-relaxed">
@@ -50,7 +50,7 @@ export const ProductOverview: React.FC<ProductOverviewProps> = ({
 
         {/* 3 Distinct Product Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
-          {/* Card 1: Ravo HR (Green & White) */}
+          {/* Card 1: ravoHR (Green & White) */}
           <div className="bg-[#FFFFFF] dark:bg-[#0D2115] rounded-2xl border border-[#E4E9E1] dark:border-[#1A3D27] hover:border-[#278642]/40 dark:hover:border-[#2E8B45] p-6 lg:p-7 shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-200 flex flex-col justify-between group relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-[#278642]/5 dark:bg-[#278642]/10 rounded-bl-full pointer-events-none" />
 
@@ -65,12 +65,12 @@ export const ProductOverview: React.FC<ProductOverviewProps> = ({
                 </span>
               </div>
 
-              <h3 className="text-2xl font-bold text-[#10271D] dark:text-[#F8FAFC] tracking-tight">Ravo HR</h3>
+              <h3 className="text-2xl font-bold text-[#10271D] dark:text-[#F8FAFC] tracking-tight">ravoHR</h3>
               <p className="text-xs font-semibold text-[#278642] dark:text-[#65C94B] mt-0.5">
-                Configurable Human Resources & Payroll
+                Customizable HR & Payroll for Any Country
               </p>
               <p className="mt-3 text-sm text-[#566359] dark:text-[#94A3B8] leading-relaxed">
-                Connect employee records, biometric clock-in, leave approval chains, and statutory payroll preparation in an adaptable workplace console.
+                Replace Excel salary sheets and paper employee files. Your own salary and tax rules, with a two-person approval check.
               </p>
 
               {/* Feature Checklist */}
@@ -81,19 +81,19 @@ export const ProductOverview: React.FC<ProductOverviewProps> = ({
                 <ul className="space-y-2 text-xs text-[#17251D] dark:text-[#E8F5EB]">
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#278642] dark:text-[#65C94B] shrink-0" />
-                    <span>Configurable shift rosters & grace rules</span>
+                    <span>Your own salary, contribution & tax rules</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#278642] dark:text-[#65C94B] shrink-0" />
-                    <span>Multi-tiered leave approval workflows</span>
+                    <span>Two-person check on every payroll</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#278642] dark:text-[#65C94B] shrink-0" />
-                    <span>Statutory payroll & digital payslips</span>
+                    <span>Locked months: approved payslips never change</span>
                   </li>
                   <li className="flex items-center gap-2">
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#278642] dark:text-[#65C94B] shrink-0" />
-                    <span>Employee Self-Service (ESS) web portal</span>
+                    <span>Hikvision fingerprint & face device sync</span>
                   </li>
                 </ul>
               </div>
@@ -101,15 +101,15 @@ export const ProductOverview: React.FC<ProductOverviewProps> = ({
               {/* Mini Interface Preview Component */}
               <div className="mt-6 bg-[#F6F8F3] dark:bg-[#07170E] border border-[#E4E9E1] dark:border-[#1A3D27] rounded-xl p-3 text-[11px] font-mono">
                 <div className="flex items-center justify-between text-[#68736B] dark:text-[#94A3B8] mb-1.5">
-                  <span>Attendance Today</span>
-                  <span className="text-[#278642] dark:text-[#65C94B] font-bold">96.4% Present</span>
+                  <span>Oct 2026 Payroll</span>
+                  <span className="text-[#278642] dark:text-[#65C94B] font-bold">Step 3 of 4 · Approve</span>
                 </div>
                 <div className="w-full bg-[#E4E9E1] dark:bg-[#1A3D27] h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-[#278642] dark:bg-[#65C94B] h-full w-[96.4%]" />
+                  <div className="bg-[#278642] dark:bg-[#65C94B] h-full w-[75%]" />
                 </div>
                 <div className="flex justify-between text-[10px] text-[#68736B] dark:text-[#94A3B8] mt-1.5">
-                  <span>142 Active Staff</span>
-                  <span>3 Pending Approvals</span>
+                  <span>Calculate → Check → Approve → Lock</span>
+                  <span>1 of 2 Approved</span>
                 </div>
               </div>
             </div>
@@ -121,7 +121,7 @@ export const ProductOverview: React.FC<ProductOverviewProps> = ({
                 onClick={() => onExploreProduct ? onExploreProduct('hr') : onSelectProduct('hr')}
                 className="text-xs font-bold text-[#278642] dark:text-[#65C94B] group-hover:text-[#183124] dark:group-hover:text-white flex items-center gap-1 transition-colors cursor-pointer"
               >
-                <span>Explore Ravo HR</span>
+                <span>Explore ravoHR</span>
                 <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
               </button>
               <button

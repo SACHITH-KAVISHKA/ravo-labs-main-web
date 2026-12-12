@@ -107,8 +107,8 @@ export const HRDashboardMockup: React.FC = () => {
           <div className="mt-auto pt-3 border-t border-[#E4E9E1] dark:border-[#1A3D27]">
             <div className="bg-[#E8F5EB]/60 dark:bg-[#278642]/20 rounded-lg p-2">
               <span className="text-[10px] text-[#278642] dark:text-[#65C94B] font-semibold block">Cycle Status</span>
-              <span className="text-[11px] text-[#183124] dark:text-[#E8F5EB] font-medium">Oct 2026 Ready</span>
-              <span className="text-[9px] text-[#68736B] dark:text-[#94A3B8] block mt-0.5">Cut-off in 4 days</span>
+              <span className="text-[11px] text-[#183124] dark:text-[#E8F5EB] font-medium">Oct 2026 · Approve</span>
+              <span className="text-[9px] text-[#68736B] dark:text-[#94A3B8] block mt-0.5">Locks after final approval</span>
             </div>
           </div>
         </div>
@@ -146,12 +146,12 @@ export const HRDashboardMockup: React.FC = () => {
             </div>
 
             <div className="bg-[#F6F8F3] dark:bg-[#0F2618] border border-[#E4E9E1] dark:border-[#1A3D27] rounded-xl p-2.5">
-              <span className="text-[10px] text-[#68736B] dark:text-[#94A3B8] block">Payroll Review</span>
+              <span className="text-[10px] text-[#68736B] dark:text-[#94A3B8] block">Oct Payroll</span>
               <div className="flex items-baseline justify-between mt-0.5">
                 <span className="text-base font-bold text-[#278642] dark:text-[#65C94B] flex items-center gap-1 font-mono">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> 100%
+                  <CheckCircle2 className="w-3.5 h-3.5" /> 1/2
                 </span>
-                <span className="text-[10px] text-[#68736B] dark:text-[#94A3B8]">Audited</span>
+                <span className="text-[10px] text-[#68736B] dark:text-[#94A3B8]">Approvers</span>
               </div>
             </div>
           </div>
@@ -226,10 +226,10 @@ export const HRDashboardMockup: React.FC = () => {
             <div className="bg-[#F6F8F3] dark:bg-[#07170E] px-3.5 py-2 border-b border-[#E4E9E1] dark:border-[#1A3D27] flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <span className="font-bold text-[11px] text-[#183124] dark:text-[#E8F5EB]">
-                  {activeTab === 'roster' ? 'Active Roster & Department Presence' : 'Biometric Fingerprint Punch Feed'}
+                  {activeTab === 'roster' ? 'Active Roster & Department Presence' : 'Fingerprint & Face Punch Feed'}
                 </span>
                 <span className="text-[9px] font-mono font-medium px-1.5 py-0.5 rounded bg-[#E8F5EB] dark:bg-[#278642]/25 text-[#278642] dark:text-[#65C94B]">
-                  {activeTab === 'roster' ? '142 Active' : 'LAN Bridge #01'}
+                  {activeTab === 'roster' ? '142 Active' : 'Hikvision Sync'}
                 </span>
               </div>
               <span className="text-[10px] text-[#68736B] dark:text-[#94A3B8] font-mono">Live Sync</span>
@@ -268,10 +268,10 @@ export const HRDashboardMockup: React.FC = () => {
                 ))
               ) : (
                 [
-                  { id: 'b1', name: 'Liam Thorne', device: 'Turnstile A (Main Gate)', time: '08:45:12 AM', method: 'Fingerprint Match', status: 'In' },
-                  { id: 'b2', name: 'Maya Perera', device: 'Finance Wing Biometric', time: '08:52:04 AM', method: 'RFID Card Badge', status: 'In' },
-                  { id: 'b3', name: 'Elena Rostova', device: 'Remote VPN Authenticator', time: '09:02:45 AM', method: 'MFA Verified', status: 'Logged' },
-                  { id: 'b4', name: 'S. Rajendran', device: 'Warehouse Terminal 2', time: '09:11:30 AM', method: 'Fingerprint Match', status: 'In' }
+                  { id: 'b1', name: 'Liam Thorne', device: 'Hikvision · Main Gate', time: '08:45:12 AM', method: 'Face Match', status: 'In' },
+                  { id: 'b2', name: 'Maya Perera', device: 'Hikvision · Finance Wing', time: '08:52:04 AM', method: 'Fingerprint Match', status: 'In' },
+                  { id: 'b3', name: 'Elena Rostova', device: 'Device Export Upload', time: '09:02:45 AM', method: 'File Import', status: 'In' },
+                  { id: 'b4', name: 'S. Rajendran', device: 'Hikvision · Warehouse', time: '09:11:30 AM', method: 'Fingerprint Match', status: 'In' }
                 ].map((log) => (
                   <div key={log.id} className="px-3.5 py-2 flex items-center justify-between gap-2 hover:bg-[#FAFCF8] dark:hover:bg-white/5 transition-colors font-mono text-[10px]">
                     <div className="flex items-center gap-2 truncate">
@@ -293,8 +293,8 @@ export const HRDashboardMockup: React.FC = () => {
 
       {/* Illustrative preview disclaimer footer */}
       <div className="bg-[#FAFCF8] dark:bg-[#07170E] border-t border-[#E4E9E1] dark:border-[#1A3D27] px-4 py-1.5 flex items-center justify-between text-[10px] text-[#68736B] dark:text-[#94A3B8]">
-        <span>Simulated illustrative interface · Ravo HR Core</span>
-        <span className="font-mono">v3.2 · Configurable Engine</span>
+        <span>Simulated illustrative interface · ravoHR Core</span>
+        <span className="font-mono">EPF · ETF · APIT</span>
       </div>
     </div>
   );

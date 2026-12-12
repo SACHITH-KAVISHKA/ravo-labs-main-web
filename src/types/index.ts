@@ -47,5 +47,5 @@ export interface FAQItem {
   id: string;
   question: string;
   answer: string;
-  category: 'general' | 'hr' | 'fuel' | 'pos' | 'implementation';
+  category: 'general' | 'hr' | 'pricing' | 'fuel' | 'pos' | 'implementation';
 }

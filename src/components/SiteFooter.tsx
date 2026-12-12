@@ -58,8 +58,8 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onSelectProduct, onOpenD
                   onClick={() => onSelectProduct('hr')}
                   className="w-full text-left hover:text-[#65C94B] transition-colors flex items-center justify-between group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#65C94B] rounded"
                 >
-                  <span className="font-semibold text-white">Ravo HR</span>
-                  <span className="text-[10px] text-neutral-400">People & Payroll</span>
+                  <span className="font-semibold text-white">ravoHR</span>
+                  <span className="text-[10px] text-neutral-400">HR & Payroll</span>
                 </button>
               </li>
               <li>
@@ -88,6 +88,14 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onSelectProduct, onOpenD
                   className="hover:text-white transition-colors text-neutral-400 text-[11px] block pt-1"
                 >
                   → View Product Status & Roadmap
+                </a>
+              </li>
+              <li>
+                <a
+                  href="#pricing"
+                  className="hover:text-white transition-colors text-neutral-400 text-[11px] block"
+                >
+                  → ravoHR Pricing
                 </a>
               </li>
             </ul>

@@ -16,8 +16,8 @@ interface ProductIndicatorItem {
 const INDICATOR_ITEMS: ProductIndicatorItem[] = [
   {
     id: 'hr',
-    name: 'Ravo HR',
-    tagline: 'People & Payroll',
+    name: 'ravoHR',
+    tagline: 'HR & Payroll',
     color: '#278642',
     activeBg: 'bg-[#278642]',
     ringColor: 'ring-[#278642]/30',
@@ -79,8 +79,9 @@ export const ProductScrollIndicator: React.FC = () => {
       const current = determineActiveProductSection(scrollY, sections, viewportHeight);
       setActiveSection(current);
 
-      // Keep subtle indicator visible whenever user is scrolled or browsing
-      setIsVisible(true);
+      // Show only while the product sections are on screen, so it never covers other content
+      const viewportMiddle = scrollY + viewportHeight / 2;
+      setIsVisible(viewportMiddle >= sections[0].top && viewportMiddle <= sections[2].bottom);
     };
 
     handleScroll();
@@ -102,7 +103,7 @@ export const ProductScrollIndicator: React.FC = () => {
   return (
     <aside
       aria-label="Product Sections Navigation"
-      className={`fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 hidden md:flex flex-col items-center transition-all duration-300 ${
+      className={`fixed right-3 sm:right-5 top-1/2 -translate-y-1/2 z-30 hidden min-[1400px]:flex flex-col items-center transition-all duration-300 ${
         isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-4 pointer-events-none'
       }`}
     >

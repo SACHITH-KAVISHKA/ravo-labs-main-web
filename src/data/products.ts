@@ -3,18 +3,18 @@ import { ProductTheme, ProductDetails, FAQItem } from '../types';
 export const PRODUCTS_CONFIG: Record<'hr' | 'fuel' | 'pos', ProductTheme> = {
   hr: {
     id: 'hr',
-    name: 'Ravo HR',
-    tagline: 'Configurable Human Resource Operations',
-    eyebrow: 'RAVO HR · PEOPLE OPERATIONS',
-    headline: 'Your people. Your processes. One connected HR system.',
+    name: 'ravoHR',
+    tagline: 'HR and payroll in one place',
+    eyebrow: 'ravoHR · Customizable HR & Payroll',
+    headline: 'Payroll, people and files. All in one place.',
     description:
-      'Bring employee records, attendance, leave management, payroll preparation, and employee self-service together in a configurable HR platform designed around your business.',
-    primaryCta: 'Explore Ravo HR',
+      'Customizable HR and payroll for companies in any country. Your own salary, contribution and tax rules, a two-person approval check, and payslips that can never be changed once approved.',
+    primaryCta: 'Explore ravoHR',
     secondaryCta: 'Book a Demo',
     benefits: [
-      { title: 'Configurable workflows', description: 'Tailor approval chains, shift rules, and custom fields to your exact organizational structure.' },
-      { title: 'Connected records', description: 'Unify contracts, identity docs, and attendance logs in one secure employee directory.' },
-      { title: 'Clearer HR operations', description: 'Automate leave balance tracking, digital payslips, and payroll calculation previews.' }
+      { title: 'Your rules, any country', description: 'Set up the contributions and tax rules you need. Sri Lankan EPF, ETF and APIT come ready to use.' },
+      { title: 'Two-person check', description: 'The person who prepares a payroll can never approve it. Every approver must confirm.' },
+      { title: 'Locked months', description: 'Approved payslips and figures are frozen for good. Corrections go into the next month.' }
     ],
     primaryColor: '#278642',
     accentColor: '#2E8B45',
@@ -24,7 +24,7 @@ export const PRODUCTS_CONFIG: Record<'hr' | 'fuel' | 'pos', ProductTheme> = {
     cardBg: '#FFFFFF',
     isDark: false,
     status: 'Available for Guided Demo',
-    availabilityNote: 'Ready for demonstration and tailored pilot deployment.'
+    availabilityNote: 'Customizable for any country. Replaces Excel salary sheets and paper files.'
   },
   fuel: {
     id: 'fuel',
@@ -81,48 +81,53 @@ export const PRODUCTS_CONFIG: Record<'hr' | 'fuel' | 'pos', ProductTheme> = {
 export const PRODUCT_DETAILS: Record<'hr' | 'fuel' | 'pos', ProductDetails> = {
   hr: {
     id: 'hr',
-    title: 'Ravo HR — Tailored People Management',
-    subtitle: 'Human Resource Management System (HRMS)',
+    title: 'ravoHR — HR and payroll in one place',
+    subtitle: 'Customizable HR & Payroll for Any Country',
     summary:
-      'Designed for growing companies that outgrow generic spreadsheets. Ravo HR adapts to your specific organizational hierarchy, approval rules, and statutory calculation workflows.',
-    industryTarget: 'Enterprises, manufacturing plants, technology firms, and hospitality groups.',
+      'Built to fit your company, wherever you operate. ravoHR replaces Excel salary sheets and paper employee files with one customizable system for people, attendance, leave, payroll, payslips and reports.',
+    industryTarget: 'Companies in any country moving off Excel salary sheets and paper employee files.',
     keyFeatures: [
       {
-        title: 'Centralized Employee Profiles',
-        description: 'Secure storage for identification, job contracts, certification expiry alerts, and emergency contact records.',
-        iconName: 'Users'
-      },
-      {
-        title: 'Shift & Biometric Attendance Integration',
-        description: 'Supports standard biometric punch devices with intelligent shift roster matching, grace periods, and overtime computation.',
-        iconName: 'Clock'
-      },
-      {
-        title: 'Multi-Tier Leave Workflows',
-        description: 'Configurable annual, casual, medical, and duty leave quotas with multi-tier managerial approval escalations.',
-        iconName: 'CalendarCheck'
-      },
-      {
-        title: 'Statutory Payroll Preparation',
-        description: 'Automates basic wage calculations, allowances, deductions, and compliant contributions (EPF/ETF/APIT where applicable).',
+        title: 'Payroll done right, in any country',
+        description: 'Set up the contributions and tax rules your country uses, and they are worked out automatically. Sri Lankan EPF 8% / 12%, ETF 3% and APIT come ready to use. Each month runs in order: calculate, check, approve, lock.',
         iconName: 'WalletCards'
       },
       {
-        title: 'Employee Self-Service (ESS)',
-        description: 'Staff can request leaves, review attendance summaries, and download digital payslips directly from any browser.',
+        title: 'Two-person check on every payroll',
+        description: 'The person who prepares a payroll can never approve it. Every selected approver must confirm, and anyone who rejects must give a reason.',
         iconName: 'UserCheck'
       },
       {
-        title: 'Granular Role Permissions',
-        description: 'Strict role-based access control protecting confidential employee compensation records across departments.',
+        title: 'Locked months can never be changed',
+        description: 'Once a month is approved, its payslips and figures are frozen for good. Corrections go into the next month, so your records always match what was paid.',
+        iconName: 'Lock'
+      },
+      {
+        title: 'Your own salary rules, no coding',
+        description: 'The Custom Rule Builder handles commissions, targets, dealer rates, incentives and allowances. You can test a rule before switching it on.',
+        iconName: 'SlidersHorizontal'
+      },
+      {
+        title: 'Works with fingerprint and face devices',
+        description: 'Hikvision attendance devices send punches straight to ravoHR. You can also upload device export files.',
+        iconName: 'Fingerprint'
+      },
+      {
+        title: "Every company's data is kept fully separate",
+        description: 'Each company has its own database, and all files are stored encrypted.',
         iconName: 'ShieldCheck'
+      },
+      {
+        title: 'Every change is recorded',
+        description: 'The audit log shows who changed what, and when.',
+        iconName: 'History'
       }
     ],
     deliverables: [
-      'Tailored company policy onboarding',
-      'Configurable department and designation trees',
-      'Attendance hardware bridge support',
-      'Role-based administrator training'
+      'Guided "Getting Started" company setup',
+      'Salary components, templates and custom rules',
+      'Hikvision attendance device connection',
+      'HR team roles and permission setup'
     ]
   },
   fuel: {
@@ -219,34 +224,155 @@ export const PRODUCT_DETAILS: Record<'hr' | 'fuel' | 'pos', ProductDetails> = {
   }
 };
 
+export interface FeatureGroup {
+  title: string;
+  iconName: string;
+  items: string[];
+}
+
+export const HR_FEATURE_GROUPS: FeatureGroup[] = [
+  {
+    title: 'People and files',
+    iconName: 'Users',
+    items: [
+      'Employee profiles, departments and designations, custom fields',
+      'Bank details (encrypted), emergency contacts',
+      'Document checklists per department, upload and track missing documents'
+    ]
+  },
+  {
+    title: 'Attendance and leave',
+    iconName: 'CalendarCheck',
+    items: [
+      'Spreadsheet-style monthly attendance grid',
+      'Work-week templates, public holidays, half days, shifts',
+      'Annual and monthly leave, half-day and short leave (hours)',
+      'Monthly leave can cover absences automatically',
+      'Overtime: normal rate ×1.5, holiday rate ×2.0, with an approval step',
+      'Monthly attendance closing before payroll'
+    ]
+  },
+  {
+    title: 'Salary and payroll',
+    iconName: 'WalletCards',
+    items: [
+      'Salary components and templates, plus changes for a single employee',
+      '12 ways to calculate pay: fixed, per day, quantity × rate, percentage, targets, tiers, full-attendance allowance, daily sales incentive, custom rules and more',
+      'Outlet daily sales and incentive entry, with an approval step',
+      'Salary advances and staff loans, taken off salary automatically',
+      'Salary template preview that shows each calculation step'
+    ]
+  },
+  {
+    title: 'Payslips and reports',
+    iconName: 'FileText',
+    items: [
+      'Payslip layout you can customise; dot-matrix printing supported',
+      'Prepared-by signature, signed by hand or as an electronic signature',
+      'Salary summary with saved views, bank transfer sheet, and statutory reports such as the Sri Lankan EPF C-Form and ETF report',
+      'Payroll, attendance and team analysis: charts and Excel, CSV and PDF exports'
+    ]
+  },
+  {
+    title: 'Employee self-service portal',
+    iconName: 'UserCheck',
+    items: [
+      'Employees see their payslips and pay history',
+      'They can request leave and salary advances online'
+    ]
+  },
+  {
+    title: 'Team and security',
+    iconName: 'ShieldCheck',
+    items: [
+      'Invite your HR team and choose their roles (17 permission settings)',
+      'Email sign-in code for payroll users, automatic logout when idle',
+      "Platform support can open your company only with your CEO's approval, for a time limit you choose"
+    ]
+  },
+  {
+    title: 'Easy to use',
+    iconName: 'MonitorSmartphone',
+    items: [
+      'Works on phone, tablet and computer',
+      'Light, dark and glass themes',
+      'Guided "Getting Started" checklist for new companies',
+      'Help button with support tickets and live chat',
+      'Message when your internet connection drops or comes back'
+    ]
+  }
+];
+
+export interface PricingPlan {
+  id: string;
+  name: string;
+  minEmployees: number;
+  maxEmployees: number;
+  monthlyPrice: number;
+  features: string[];
+}
+
+export const HR_PLAN_FEATURES = ['Full feature access', 'All HR modules', 'Customer support'];
+
+/** ravoHR monthly plans in Sri Lankan rupees (LKR), priced by employee count. */
+export const HR_PRICING_PLANS: PricingPlan[] = [
+  { id: 'launch', name: 'Launch', minEmployees: 1, maxEmployees: 20, monthlyPrice: 7500, features: HR_PLAN_FEATURES },
+  { id: 'grow', name: 'Grow', minEmployees: 21, maxEmployees: 50, monthlyPrice: 12500, features: HR_PLAN_FEATURES },
+  { id: 'scale', name: 'Scale', minEmployees: 51, maxEmployees: 100, monthlyPrice: 18500, features: HR_PLAN_FEATURES },
+  { id: 'expand', name: 'Expand', minEmployees: 101, maxEmployees: 150, monthlyPrice: 25000, features: HR_PLAN_FEATURES }
+];
+
+export const HR_PRICING_MAX_LISTED = 150;
+
 export const FAQ_DATA: FAQItem[] = [
   {
     id: 'faq-1',
     category: 'general',
     question: 'What is Ravo Labs?',
     answer:
-      'Ravo Labs is a software engineering company dedicated to building connected business software that simplifies everyday operations. We design purpose-built systems tailored for specific operational sectors, including human resource operations (Ravo HR), fuel station management (Ravo Fuel), and food & retail point-of-sale (Ravo POS).'
+      'Ravo Labs is a software engineering company dedicated to building connected business software that simplifies everyday operations. We design purpose-built systems tailored for specific operational sectors, including customizable HR and payroll for companies in any country (ravoHR), fuel station management (Ravo Fuel), and food & retail point-of-sale (Ravo POS).'
   },
   {
     id: 'faq-2',
     category: 'general',
     question: 'Which products does Ravo Labs offer?',
     answer:
-      'Our primary product suite includes three focused solutions: Ravo HR for customizable organizational workforce management; Ravo Fuel for fuel station tank monitoring and shift reconciliation; and Ravo POS for bakeries, cafes, and food retailers.'
+      'Our primary product suite includes three focused solutions: ravoHR for customizable HR and payroll in any country; Ravo Fuel for fuel station tank monitoring and shift reconciliation; and Ravo POS for bakeries, cafes, and food retailers.'
   },
   {
     id: 'faq-3',
     category: 'hr',
-    question: 'Can Ravo HR be customized for our company?',
+    question: 'Can ravoHR be used outside Sri Lanka?',
     answer:
-      'Yes. Customization is a core principle of Ravo HR. We configure attendance shift policies, leave hierarchies, employee profile fields, organizational departments, and statutory payroll workflows to match your specific corporate structure.'
+      'Yes. ravoHR is customizable for companies in any country. You set up your own salary components, contributions and tax rules, and the Custom Rule Builder handles the rest without coding. Sri Lankan EPF 8% / 12%, ETF 3% and APIT come ready to use, with the EPF C-Form, ETF report and bank transfer sheet each month.'
+  },
+  {
+    id: 'faq-3a',
+    category: 'hr',
+    question: 'Can a payroll be changed after it is approved?',
+    answer:
+      'No. Each month runs in order: calculate, check, approve, lock. The person who prepares a payroll can never approve it, and every selected approver must confirm. Once a month is approved, its payslips and figures are frozen for good. Corrections go into the next month, so your records always match what was paid.'
+  },
+  {
+    id: 'faq-3c',
+    category: 'hr',
+    question: 'Can ravoHR handle our own salary rules?',
+    answer:
+      'Yes, without any coding. There are 12 ways to calculate pay, including fixed, per day, quantity × rate, percentage, targets, tiers and daily sales incentives. The Custom Rule Builder handles commissions, dealer rates, incentives and allowances, and you can test a rule before switching it on.'
   },
   {
     id: 'faq-3b',
     category: 'hr',
-    question: 'Does Ravo HR integrate with our existing biometric time clocks?',
+    question: 'Does ravoHR work with our fingerprint or face attendance devices?',
     answer:
-      'Yes. Ravo HR includes a secure Local Area Network (LAN) bridge service that continuously reads punch logs from standard fingerprint, RFID, and facial recognition terminals (e.g. ZKTeco, Hikvision) and automatically synchronizes them with shift rosters.'
+      'Yes. Hikvision fingerprint and face attendance devices send punches straight to ravoHR. You can also upload device export files.'
+  },
+  {
+    id: 'faq-3d',
+    category: 'hr',
+    question: 'How is our company data kept safe?',
+    answer:
+      "Each company has its own database, and all files are stored encrypted. Payroll users sign in with an email code, sessions log out automatically when idle, and the audit log shows who changed what, and when. Platform support can open your company only with your CEO's approval, for a time limit you choose."
   },
   {
     id: 'faq-4',
@@ -288,14 +414,41 @@ export const FAQ_DATA: FAQItem[] = [
     category: 'implementation',
     question: 'Are integrations available with existing hardware or biometric devices?',
     answer:
-      'Yes. Depending on your configuration and operational requirements, Ravo HR supports standard biometric clock-in bridges, while Ravo POS integrates with standard receipt printers, barcode scanners, and cash drawers.'
+      'Yes. Depending on your configuration and operational requirements, ravoHR works with Hikvision fingerprint and face attendance devices (or their export files), while Ravo POS integrates with standard receipt printers, barcode scanners, and cash drawers.'
   },
   {
     id: 'faq-8',
     category: 'general',
     question: 'How is pricing structured?',
     answer:
-      'Because every business has distinct operational scales—such as employee counts in HR, nozzle numbers in Fuel, or terminal counts in POS—pricing is structured around your specific operational scope. Contact us to receive a transparent proposal.'
+      'ravoHR has four monthly plans priced by employee count: Launch (1–20 employees) Rs. 7,500, Grow (21–50) Rs. 12,500, Scale (51–100) Rs. 18,500 and Expand (101–150) Rs. 25,000. For Ravo Fuel, Ravo POS, or ravoHR with more than 150 employees, pricing follows your operational scope. Contact us for a proposal.'
+  },
+  {
+    id: 'faq-8a',
+    category: 'pricing',
+    question: 'Are any ravoHR features locked to bigger plans?',
+    answer:
+      'No. Every plan includes full feature access, all HR modules and customer support. The only difference between plans is how many employees you can manage.'
+  },
+  {
+    id: 'faq-8b',
+    category: 'pricing',
+    question: 'Which currency are ravoHR prices in?',
+    answer: 'All ravoHR prices are in Sri Lankan rupees (LKR) and charged per month.'
+  },
+  {
+    id: 'faq-8c',
+    category: 'pricing',
+    question: 'We have more than 150 employees. Can we use ravoHR?',
+    answer:
+      'Yes. Book a demo or contact our team and we will prepare a quote for your company size.'
+  },
+  {
+    id: 'faq-8d',
+    category: 'pricing',
+    question: 'How do we get started?',
+    answer:
+      'Book a demo and we will walk you through ravoHR. New companies then follow a guided "Getting Started" checklist to set up employees, salary rules and attendance.'
   },
   {
     id: 'faq-9',
@@ -329,11 +482,11 @@ export const COMPANY_VALUES = [
 
 export const ROADMAP_ITEMS = [
   {
-    product: 'Ravo HR',
+    product: 'ravoHR',
     tier: 'Core Platform',
     status: 'Available for Guided Demo',
     statusColor: 'emerald',
-    features: ['Employee Master Directory', 'Configurable Shift Rosters', 'Multi-Tier Leave Approvals', 'Statutory Payroll Engine', 'Employee Self-Service Portal']
+    features: ['EPF, ETF & APIT Payroll', 'Two-Person Payroll Approval', 'Locked Payroll Months', 'Custom Rule Builder', 'Hikvision Attendance Sync', 'Employee Self-Service Portal']
   },
   {
     product: 'Ravo Fuel',
