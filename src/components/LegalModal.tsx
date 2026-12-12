@@ -165,9 +165,9 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             </div>
 
             <div>
-              <h3 className="font-bold text-sm text-[#10271D] dark:text-[#F8FAFC] mb-1">2. Biometric Data & On-Premise LAN Bridges</h3>
+              <h3 className="font-bold text-sm text-[#10271D] dark:text-[#F8FAFC] mb-1">2. Attendance Devices & Company Data Separation</h3>
               <p>
-                In Ravo HR, biometric templates remain strictly on local hardware terminals. Our LAN bridges process irreversible mathematical hashes for time card clock-ins and do not transmit raw biometric images over public clouds.
+                In Ravo HR, Hikvision fingerprint and face attendance devices send punch records straight to Ravo HR, or you can upload device export files. Each company's data is kept in its own separate database, all files are stored encrypted, and the audit log records who changed what, and when.
               </p>
             </div>
 

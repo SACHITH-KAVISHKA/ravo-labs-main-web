@@ -49,14 +49,14 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
     {
       icon: Building2,
       title: 'Growing Enterprises',
-      tagline: 'Configurable workforce operations & payroll compliance',
+      tagline: 'Accurate Sri Lankan payroll, people and files in one place',
       description:
-        'As organizations scale beyond fifty team members, rigid spreadsheets become error-prone. Ravo HR provides customizable department trees and statutory payroll workflows.',
+        'As companies grow, Excel salary sheets and paper employee files become error-prone. Ravo HR brings people, attendance, leave and payroll into one system, with every change recorded in the audit log.',
       recommendedProducts: [{ name: 'Ravo HR', id: 'hr' as ProductId, color: '#278642' }],
       benefits: [
-        'Centralized encrypted employee document vault',
-        'Custom approval chains for leave and overtime requests',
-        'Statutory deduction formulas (EPF, ETF, APIT compliance)'
+        'Encrypted employee files with document checklists',
+        'Two-person approval and locked months on every payroll',
+        'EPF 8% / 12%, ETF 3% and APIT from the official rates'
       ]
     }
   ];
@@ -75,7 +75,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
           <span className="text-xs font-bold uppercase tracking-wider text-[#2E8B45] dark:text-[#65C94B] mb-3 block">
             Target Industry Workflows
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#10271D] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#10271D] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
             How Ravo products solve real-world industry challenges.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#566359] dark:text-[#94A3B8] leading-relaxed">

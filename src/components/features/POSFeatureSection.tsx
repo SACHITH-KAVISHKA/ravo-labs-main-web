@@ -41,7 +41,7 @@ export const POSFeatureSection: React.FC<POSFeatureSectionProps> = ({ onOpenDemo
             <ShoppingBag className="w-3.5 h-3.5" />
             <span>Ravo POS · Bakery, Café & Restaurant Point-of-Sale</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#29213D] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#29213D] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
             Serve faster, sell smarter, and keep your kitchen connected.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#566359] dark:text-[#A79CBF] leading-relaxed">

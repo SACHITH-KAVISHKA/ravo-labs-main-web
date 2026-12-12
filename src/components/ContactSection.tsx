@@ -271,7 +271,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 onChange={handleChange}
                 className="w-full min-h-[44px] px-3.5 py-2.5 text-xs rounded-xl border border-[#CBD5E1] dark:border-slate-700 bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#94A3B8] dark:hover:border-slate-600 focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 transition-all cursor-pointer"
               >
-                <option value="hr">Ravo HR (People Operations & Payroll)</option>
+                <option value="hr">Ravo HR (HR & Payroll)</option>
                 <option value="fuel">Ravo Fuel (Station Management)</option>
                 <option value="pos">Ravo POS (Bakery & Food Sales)</option>
                 <option value="all">Multiple Products / Enterprise Suite</option>
@@ -388,7 +388,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold text-[#0284C7] dark:text-[#38BDF8] bg-[#EFF6FF] dark:bg-[#0284C7]/20 border border-[#BFDBFE]/60 dark:border-[#0284C7]/30">
               Direct Solutions Dialogue
             </span>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
+            <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
               Let's find the right Ravo solution for your business.
             </h2>
             <p className="text-base sm:text-lg text-[#475569] dark:text-[#94A3B8] leading-relaxed">

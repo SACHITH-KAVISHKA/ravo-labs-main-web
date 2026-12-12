@@ -219,7 +219,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
               <span>Verified Client Endorsements</span>
             </span>
             <h2
-              className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight leading-[1.15]"
+              className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight leading-[1.15]"
               style={{ textWrap: 'balance' }}
             >
               Trusted by operators who manage real teams, tanks, and terminals.

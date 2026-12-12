@@ -13,6 +13,7 @@ import { SolutionsSection } from './components/SolutionsSection';
 import { HowItWorks } from './components/HowItWorks';
 import { TestimonialsSection } from './components/TestimonialsSection';
 import { ProductRoadmap } from './components/ProductRoadmap';
+import { PricingSection } from './components/PricingSection';
 import { FAQSection } from './components/FAQSection';
 import { ContactSection } from './components/ContactSection';
 import { SiteFooter } from './components/SiteFooter';
@@ -34,6 +35,8 @@ function AppContent() {
         setActiveProductId('fuel');
       } else if (hash === 'pos' || hash === 'product-pos') {
         setActiveProductId('pos');
+      } else if (hash === 'pricing') {
+        setActiveProductId('hr');
       }
     };
 
@@ -113,6 +116,9 @@ function AppContent() {
 
         {/* 10. Product Availability and Roadmap */}
         <ProductRoadmap />
+
+        {/* Ravo HR Pricing */}
+        <PricingSection onOpenDemo={() => handleOpenDemoModal('hr')} />
 
         {/* 10. Frequently Asked Questions */}
         <FAQSection />

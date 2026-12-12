@@ -15,6 +15,7 @@ import {
 import { ProductId } from '../types';
 import { PRODUCTS_CONFIG } from '../data/products';
 import { useReducedMotion } from '../hooks/useReducedMotion';
+import { trackParallax, resetParallax } from '../utils/pointer';
 import { HRDashboardMockup } from './dashboards/HRDashboardMockup';
 import { FuelDashboardMockup } from './dashboards/FuelDashboardMockup';
 import { POSDashboardMockup } from './dashboards/POSDashboardMockup';
@@ -160,7 +161,7 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
       className={`relative pt-6 pb-20 md:pt-10 md:pb-28 transition-colors duration-700 ease-out ${theme.containerBg} overflow-hidden`}
     >
       {/* Background Subtle Tech Matrix Grid */}
-      <div className="absolute inset-0 pointer-events-none opacity-60">
+      <div aria-hidden="true" className="absolute inset-0 pointer-events-none opacity-70 hero-grid-mask">
         <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
           <defs>
             <pattern id="hero-grid" width="48" height="48" patternUnits="userSpaceOnUse">
@@ -178,11 +179,13 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
 
       {/* Luminous Ambient Glows */}
       <div
-        className="absolute top-1/4 -right-20 w-[550px] h-[550px] rounded-full blur-[120px] pointer-events-none transition-all duration-700"
+        aria-hidden="true"
+        className="aurora-a absolute top-1/4 -right-20 w-[550px] h-[550px] rounded-full blur-[120px] pointer-events-none transition-[background-color] duration-700"
         style={{ backgroundColor: theme.glowPrimary }}
       />
       <div
-        className="absolute -bottom-10 left-10 w-[480px] h-[480px] rounded-full blur-[100px] pointer-events-none transition-all duration-700"
+        aria-hidden="true"
+        className="aurora-b absolute -bottom-10 left-10 w-[480px] h-[480px] rounded-full blur-[100px] pointer-events-none transition-[background-color] duration-700"
         style={{ backgroundColor: theme.glowSecondary }}
       />
 
@@ -212,7 +215,8 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
                 >
                 {/* Dynamic Product Eyebrow */}
                 <div
-                  className={`inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-semibold tracking-wide border uppercase transition-all duration-300 backdrop-blur-sm shadow-xs ${theme.eyebrowBg} ${theme.eyebrowColor}`}
+                  className={`hero-enter inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-semibold tracking-wide border uppercase transition-[background-color,border-color,color] duration-300 backdrop-blur-sm shadow-xs ${theme.eyebrowBg} ${theme.eyebrowColor}`}
+                  style={{ '--d': '0ms' } as React.CSSProperties}
                 >
                   <Sparkles className="w-3.5 h-3.5 shrink-0" />
                   <span>{product.eyebrow}</span>
@@ -220,19 +224,22 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
 
                 {/* Main Headline */}
                 <h1
-                  className={`text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.08] transition-all duration-300 ${theme.headlineColor}`}
-                  style={{ textWrap: 'balance' }}
+                  className={`hero-enter text-[2.25rem] sm:text-5xl lg:text-[3.6rem] font-extrabold tracking-[-0.035em] leading-[1.04] transition-colors duration-300 ${theme.headlineColor}`}
+                  style={{ textWrap: 'balance', '--d': '90ms' } as React.CSSProperties}
                 >
                   {product.headline}
                 </h1>
 
                 {/* Description */}
-                <p className={`text-base sm:text-lg leading-relaxed transition-all duration-300 ${theme.descColor}`}>
+                <p
+                  className={`hero-enter max-w-[54ch] text-base sm:text-lg leading-relaxed transition-colors duration-300 ${theme.descColor}`}
+                  style={{ '--d': '180ms' } as React.CSSProperties}
+                >
                   {product.description}
                 </p>
 
                 {/* CTAs */}
-                <div className="flex flex-wrap items-center gap-3.5 pt-2">
+                <div className="hero-enter flex flex-wrap items-center gap-3.5 pt-2" style={{ '--d': '260ms' } as React.CSSProperties}>
                   <button
                     type="button"
                     onClick={() =>
@@ -257,15 +264,12 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
                 </div>
 
                 {/* Three Compact Product-Benefit Indicators */}
-                <div className="pt-6 border-t border-black/5 dark:border-white/10 space-y-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 dark:text-neutral-500 block">
-                    Operational Advantages
-                  </span>
+                <div className="hero-enter pt-6 border-t border-black/5 dark:border-white/10" style={{ '--d': '340ms' } as React.CSSProperties}>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     {product.benefits.map((benefit, idx) => (
                       <div
                         key={idx}
-                        className={`p-3 rounded-xl border text-left transition-all hover:border-[#2E8B45]/40 hover:-translate-y-0.5 duration-200 ${theme.benefitBg}`}
+                        className={`p-3 rounded-xl border text-left transition-[transform,border-color] hover:border-[#2E8B45]/40 hover:-translate-y-0.5 duration-200 ${theme.benefitBg}`}
                       >
                         <div
                           className="flex items-center gap-1.5 text-xs font-bold mb-1"
@@ -288,18 +292,21 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
 
           {/* Right Column: Layered Dashboard Showcase (7 cols) */}
           <div
-            className="lg:col-span-7 relative"
+            className="hero-enter lg:col-span-7 relative"
+            style={{ '--d': '220ms' } as React.CSSProperties}
             id={`panel-${activeProductId}`}
             role="tabpanel"
             aria-labelledby={`tab-${activeProductId}`}
+            onPointerMove={trackParallax}
+            onPointerLeave={resetParallax}
           >
             {/* Layered Showcase Wrapper with 3D Depth Shadow */}
             <div
-              className={`rounded-2xl transition-all duration-300 ease-out transform ${theme.mockupShadow} ${
+              className={`rounded-2xl transition-[opacity,scale,translate,box-shadow] duration-300 ease-out ${theme.mockupShadow} ${
                 isTransitioning ? 'opacity-85 scale-[0.99] translate-y-1' : 'opacity-100 scale-100 translate-y-0'
               }`}
             >
-              <div className="grid">
+              <div className="grid parallax-layer" style={{ '--depth': '6px' } as React.CSSProperties}>
                 {PRODUCT_ORDER.map((id) => (
                   <div
                     key={id}
@@ -317,7 +324,8 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
 
             {/* Floating Top Contextual Companion Badge */}
             <div
-              className={`hidden md:flex items-center gap-2 absolute -top-4 -right-4 px-3.5 py-1.5 rounded-full border shadow-xl backdrop-blur-md text-xs font-semibold z-20 transition-all ${
+              style={{ '--depth': '-14px' } as React.CSSProperties}
+              className={`parallax-layer hidden md:flex items-center gap-2 absolute -top-4 -right-4 px-3.5 py-1.5 rounded-full border shadow-xl backdrop-blur-md text-xs font-semibold z-20 ${
                 activeProductId === 'fuel'
                   ? 'bg-white/95 dark:bg-[#0C1E30]/95 border-[#0284C7]/30 dark:border-[#0284C7]/50 text-[#0284C7] dark:text-[#38BDF8]'
                   : activeProductId === 'pos'
@@ -327,7 +335,7 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
             >
               <Activity className="w-3.5 h-3.5" />
               <span>
-                {activeProductId === 'hr' && 'Live Biometric LAN Bridge Active · 96.4% On Shift'}
+                {activeProductId === 'hr' && 'Hikvision Punch Sync Active · Oct Payroll Awaiting 2nd Approval'}
                 {activeProductId === 'fuel' && 'Station Operations Active · Telemetry Calibrated'}
                 {activeProductId === 'pos' && 'Counter Station #01 · Real-time Recipe Depletion'}
               </span>
@@ -335,7 +343,8 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
 
             {/* Floating Bottom Contextual Companion Card */}
             <div
-              className="hidden md:flex items-center gap-3 absolute -bottom-5 -left-5 p-3.5 rounded-2xl border border-[#E4E9E1] dark:border-[#1E293B] shadow-xl backdrop-blur-md text-xs z-20 transition-all bg-white/95 dark:bg-[#111827]/95 text-[#17251D] dark:text-[#F8FAFC]"
+              style={{ '--depth': '-18px' } as React.CSSProperties}
+              className="parallax-layer hidden md:flex items-center gap-3 absolute -bottom-5 -left-5 p-3.5 rounded-2xl border border-[#E4E9E1] dark:border-[#1E293B] shadow-xl backdrop-blur-md text-xs z-20 bg-white/95 dark:bg-[#111827]/95 text-[#17251D] dark:text-[#F8FAFC]"
             >
               <div
                 className="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-white shrink-0 shadow-sm"
@@ -364,7 +373,7 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
         {/* ========================================================= */}
         {/* CENTRAL HERO PIECE: THE THREE-PRODUCT COMMAND DOCK        */}
         {/* ========================================================= */}
-        <div className="mt-6 lg:mt-8">
+        <div className="hero-enter mt-6 lg:mt-8" style={{ '--d': '420ms' } as React.CSSProperties}>
           {/* 3 Prominent Product Cards / Command Rail */}
           <div
             role="tablist"
@@ -375,7 +384,7 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
               {
                 id: 'hr' as ProductId,
                 name: 'Ravo HR',
-                subtitle: 'People Operations & Payroll',
+                subtitle: 'HR & Payroll in One Place',
                 icon: Users,
                 activeBorder: 'border-2 border-[#278642] dark:border-[#2E8B45] ring-2 ring-[#278642]/20 dark:ring-[#2E8B45]/30 shadow-md bg-white dark:bg-[#0D2115]',
                 activeIconBg: 'bg-[#E8F5EB] dark:bg-[#163823] text-[#278642] dark:text-[#65C94B] border border-[#278642]/20 dark:border-[#278642]/40',

@@ -27,6 +27,46 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
   const dropdownRef = useRef<HTMLDivElement>(null);
   const hamburgerBtnRef = useRef<HTMLButtonElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const [activeSection, setActiveSection] = useState<string | null>(null);
+  const [indicator, setIndicator] = useState<{ left: number; width: number } | null>(null);
+
+  // Track which top-level section is in view for the nav's active indicator
+  useEffect(() => {
+    const ids = ['solutions', 'why-ravo', 'pricing', 'faq'];
+    const nodes = ids
+      .map((id) => document.getElementById(id))
+      .filter((node): node is HTMLElement => node !== null);
+    if (nodes.length === 0 || !('IntersectionObserver' in window)) return;
+
+    const visible = new Map<string, number>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) visible.set(entry.target.id, entry.intersectionRatio);
+          else visible.delete(entry.target.id);
+        });
+        const current = ids.find((id) => visible.has(id)) ?? null;
+        setActiveSection(current);
+      },
+      { rootMargin: '-35% 0px -55% 0px', threshold: [0, 0.01] }
+    );
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
+  // Position the sliding underline under the active link
+  useEffect(() => {
+    const updateIndicator = () => {
+      const link = activeSection
+        ? navRef.current?.querySelector<HTMLElement>(`[data-nav-id="${activeSection}"]`)
+        : null;
+      setIndicator(link ? { left: link.offsetLeft, width: link.offsetWidth } : null);
+    };
+    updateIndicator();
+    window.addEventListener('resize', updateIndicator);
+    return () => window.removeEventListener('resize', updateIndicator);
+  }, [activeSection]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -118,10 +158,10 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
 
   return (
     <div
-      className={`w-full transition-all duration-300 ${
+      className={`w-full transition-[padding,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] backdrop-blur-xl backdrop-saturate-150 border-b ${
         isScrolled
-          ? 'bg-white/95 dark:bg-[#0B0F17]/95 backdrop-blur-md shadow-xs border-b border-[#E4E9E1] dark:border-[#1E293B] py-3'
-          : 'bg-white/90 dark:bg-[#0B0F17]/90 backdrop-blur-sm border-b border-[#E4E9E1]/60 dark:border-[#1E293B]/60 py-3.5'
+          ? 'bg-white/80 dark:bg-[#0B0F17]/78 border-[#DCE3D9] dark:border-white/10 shadow-[0_10px_30px_-22px_rgba(16,39,29,0.45)] py-1.5'
+          : 'bg-white/70 dark:bg-[#0B0F17]/60 border-[#E4E9E1]/50 dark:border-white/[0.04] py-3'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -135,12 +175,16 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
             <img
               src="/assets/aistudio/ravoLabs Green Bubble Logo.png"
               alt="Ravo Labs"
-              className="h-11 sm:h-12 w-auto object-contain"
+              width={150}
+              height={48}
+              className={`h-11 sm:h-12 w-auto object-contain origin-left transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                isScrolled ? 'scale-[0.86]' : 'scale-100'
+              }`}
             />
           </a>
 
           {/* Zone 2: Center Navigation Links with Products Dropdown */}
-          <nav className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#566359] dark:text-[#94A3B8]" aria-label="Main Navigation">
+          <nav ref={navRef} className="relative hidden lg:flex items-center gap-7 text-sm font-medium text-[#566359] dark:text-[#94A3B8]" aria-label="Main Navigation">
             {/* Products Dropdown */}
             <div className="relative" ref={dropdownRef}>
               <button
@@ -176,7 +220,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                     </div>
                     <div>
                       <span className="font-semibold text-xs text-[#10271D] dark:text-[#F8FAFC] block">Ravo HR</span>
-                      <span className="text-[11px] text-[#68736B] dark:text-[#94A3B8] line-clamp-1">People operations & payroll prep</span>
+                      <span className="text-[11px] text-[#68736B] dark:text-[#94A3B8] line-clamp-1">HR & payroll for Sri Lankan companies</span>
                     </div>
                   </button>
 
@@ -225,7 +269,9 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
             <a
               href="#solutions"
               onClick={() => handleNavClick('solutions')}
-              className="min-h-[44px] flex items-center px-1 hover:text-[#10271D] dark:hover:text-[#F8FAFC] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E8B45] rounded"
+              data-nav-id="solutions"
+              aria-current={activeSection === 'solutions' ? 'location' : undefined}
+              className={`min-h-[44px] flex items-center px-1 hover:text-[#10271D] dark:hover:text-[#F8FAFC] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E8B45] rounded ${activeSection === 'solutions' ? 'text-[#10271D] dark:text-[#F8FAFC]' : ''}`}
             >
               Solutions
             </a>
@@ -233,18 +279,42 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
             <a
               href="#why-ravo"
               onClick={() => handleNavClick('why-ravo')}
-              className="min-h-[44px] flex items-center px-1 hover:text-[#10271D] dark:hover:text-[#F8FAFC] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E8B45] rounded"
+              data-nav-id="why-ravo"
+              aria-current={activeSection === 'why-ravo' ? 'location' : undefined}
+              className={`min-h-[44px] flex items-center px-1 hover:text-[#10271D] dark:hover:text-[#F8FAFC] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E8B45] rounded ${activeSection === 'why-ravo' ? 'text-[#10271D] dark:text-[#F8FAFC]' : ''}`}
             >
               About Ravo Labs
             </a>
 
             <a
+              href="#pricing"
+              onClick={() => handleNavClick('pricing')}
+              data-nav-id="pricing"
+              aria-current={activeSection === 'pricing' ? 'location' : undefined}
+              className={`min-h-[44px] flex items-center px-1 hover:text-[#10271D] dark:hover:text-[#F8FAFC] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E8B45] rounded ${activeSection === 'pricing' ? 'text-[#10271D] dark:text-[#F8FAFC]' : ''}`}
+            >
+              Pricing
+            </a>
+
+            <a
               href="#faq"
               onClick={() => handleNavClick('faq')}
-              className="min-h-[44px] flex items-center px-1 hover:text-[#10271D] dark:hover:text-[#F8FAFC] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E8B45] rounded"
+              data-nav-id="faq"
+              aria-current={activeSection === 'faq' ? 'location' : undefined}
+              className={`min-h-[44px] flex items-center px-1 hover:text-[#10271D] dark:hover:text-[#F8FAFC] transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E8B45] rounded ${activeSection === 'faq' ? 'text-[#10271D] dark:text-[#F8FAFC]' : ''}`}
             >
               FAQ
             </a>
+
+            <span
+              aria-hidden="true"
+              className="nav-indicator pointer-events-none absolute bottom-0.5 left-0 h-0.5 rounded-full bg-[#2E8B45] dark:bg-[#65C94B]"
+              style={{
+                width: indicator?.width ?? 0,
+                transform: `translateX(${indicator?.left ?? 0}px)`,
+                opacity: indicator ? 1 : 0
+              }}
+            />
           </nav>
 
           {/* Zone 3: Dark Mode Toggle + Contact Link + Primary CTA Button (Desktop >= 1024px) */}
@@ -332,7 +402,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                 </span>
                 <button
                   onClick={() => handleProductClick('hr')}
-                  className="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#F2F8F4] dark:bg-[#0F2417] text-left text-sm font-semibold text-[#183124] dark:text-[#E8F5EB] border border-transparent dark:border-[#1A3D27]"
+                  style={{ '--i': 0 } as React.CSSProperties}
+                  className="drawer-item w-full flex items-center justify-between p-3.5 rounded-xl bg-[#F2F8F4] dark:bg-[#0F2417] text-left text-sm font-semibold text-[#183124] dark:text-[#E8F5EB] border border-transparent dark:border-[#1A3D27]"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-[#E8F5EB] dark:bg-[#163823] text-[#278642] dark:text-[#65C94B] flex items-center justify-center">
@@ -340,7 +411,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                     </div>
                     <div>
                       <span className="block font-bold">Ravo HR</span>
-                      <span className="text-xs font-normal text-[#566359] dark:text-[#94A3B8]">People & Payroll</span>
+                      <span className="text-xs font-normal text-[#566359] dark:text-[#94A3B8]">HR & Payroll</span>
                     </div>
                   </div>
                   <ArrowRight className="w-4 h-4 text-[#278642] dark:text-[#65C94B]" />
@@ -348,7 +419,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
 
                 <button
                   onClick={() => handleProductClick('fuel')}
-                  className="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#F0F7FF] dark:bg-[#0C1E30] text-left text-sm font-semibold text-[#0284C7] dark:text-[#38BDF8] border border-transparent dark:border-[#133252]"
+                  style={{ '--i': 1 } as React.CSSProperties}
+                  className="drawer-item w-full flex items-center justify-between p-3.5 rounded-xl bg-[#F0F7FF] dark:bg-[#0C1E30] text-left text-sm font-semibold text-[#0284C7] dark:text-[#38BDF8] border border-transparent dark:border-[#133252]"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] dark:bg-[#081F33] text-[#0284C7] dark:text-[#38BDF8] flex items-center justify-center">
@@ -364,7 +436,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
 
                 <button
                   onClick={() => handleProductClick('pos')}
-                  className="w-full flex items-center justify-between p-3.5 rounded-xl bg-[#F7F4FF] dark:bg-[#18102B] text-left text-sm font-semibold text-[#7756D9] dark:text-[#A78BFA] border border-transparent dark:border-[#2C1C4E]"
+                  style={{ '--i': 2 } as React.CSSProperties}
+                  className="drawer-item w-full flex items-center justify-between p-3.5 rounded-xl bg-[#F7F4FF] dark:bg-[#18102B] text-left text-sm font-semibold text-[#7756D9] dark:text-[#A78BFA] border border-transparent dark:border-[#2C1C4E]"
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-[#F3EEFF] dark:bg-[#231540] text-[#7756D9] dark:text-[#A78BFA] flex items-center justify-center">
@@ -384,35 +457,48 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                 <a
                   href="#solutions"
                   onClick={() => handleNavClick('solutions')}
-                  className="block py-1 hover:text-[#2E8B45] dark:hover:text-[#65C94B]"
+                  style={{ '--i': 3 } as React.CSSProperties}
+                  className="drawer-item block py-1 hover:text-[#2E8B45] dark:hover:text-[#65C94B]"
                 >
                   Solutions
                 </a>
                 <a
                   href="#why-ravo"
                   onClick={() => handleNavClick('why-ravo')}
-                  className="block py-1 hover:text-[#2E8B45] dark:hover:text-[#65C94B]"
+                  style={{ '--i': 4 } as React.CSSProperties}
+                  className="drawer-item block py-1 hover:text-[#2E8B45] dark:hover:text-[#65C94B]"
                 >
                   Why Ravo Labs
                 </a>
                 <a
                   href="#roadmap"
                   onClick={() => handleNavClick('roadmap')}
-                  className="block py-1 hover:text-[#2E8B45] dark:hover:text-[#65C94B]"
+                  style={{ '--i': 5 } as React.CSSProperties}
+                  className="drawer-item block py-1 hover:text-[#2E8B45] dark:hover:text-[#65C94B]"
                 >
                   Product Status & Roadmap
                 </a>
                 <a
+                  href="#pricing"
+                  onClick={() => handleNavClick('pricing')}
+                  style={{ '--i': 6 } as React.CSSProperties}
+                  className="drawer-item block py-1 hover:text-[#2E8B45] dark:hover:text-[#65C94B]"
+                >
+                  Ravo HR Pricing
+                </a>
+                <a
                   href="#faq"
                   onClick={() => handleNavClick('faq')}
-                  className="block py-1 hover:text-[#2E8B45] dark:hover:text-[#65C94B]"
+                  style={{ '--i': 7 } as React.CSSProperties}
+                  className="drawer-item block py-1 hover:text-[#2E8B45] dark:hover:text-[#65C94B]"
                 >
                   FAQ
                 </a>
                 <a
                   href="#contact"
                   onClick={() => handleNavClick('contact')}
-                  className="block py-1 hover:text-[#2E8B45] dark:hover:text-[#65C94B]"
+                  style={{ '--i': 8 } as React.CSSProperties}
+                  className="drawer-item block py-1 hover:text-[#2E8B45] dark:hover:text-[#65C94B]"
                 >
                   Contact Us
                 </a>

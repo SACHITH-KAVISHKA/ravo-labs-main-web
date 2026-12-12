@@ -51,7 +51,7 @@ export const FuelFeatureSection: React.FC<FuelFeatureSectionProps> = ({ onOpenDe
             <Fuel className="w-3.5 h-3.5 text-[#0284C7] dark:text-[#38BDF8]" />
             <span>Ravo Fuel · Station Operations & Inventory</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
+          <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
             Precision accounting for every litre, dispenser, and shift.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#475569] dark:text-[#94A3B8] leading-relaxed">

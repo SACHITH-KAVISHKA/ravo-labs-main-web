@@ -18,6 +18,7 @@ export const FAQSection: React.FC = () => {
     { label: 'All Questions', value: 'all' },
     { label: 'General & About', value: 'general' },
     { label: 'Ravo HR', value: 'hr' },
+    { label: 'Pricing', value: 'pricing' },
     { label: 'Ravo Fuel', value: 'fuel' },
     { label: 'Ravo POS', value: 'pos' },
     { label: 'Implementation', value: 'implementation' }
