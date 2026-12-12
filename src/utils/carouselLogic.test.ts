@@ -36,7 +36,7 @@ describe('carouselLogic', () => {
       company: 'C',
       location: 'L',
       product: 'hr',
-      productName: 'Ravo HR',
+      productName: 'ravoHR',
       metric: '5x',
       metricLabel: 'Faster',
       avatarBg: '#000',

@@ -215,7 +215,7 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
                 >
                 {/* Dynamic Product Eyebrow */}
                 <div
-                  className={`hero-enter inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-semibold tracking-wide border uppercase transition-[background-color,border-color,color] duration-300 backdrop-blur-sm shadow-xs ${theme.eyebrowBg} ${theme.eyebrowColor}`}
+                  className={`hero-enter inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-semibold tracking-wide border transition-[background-color,border-color,color] duration-300 backdrop-blur-sm shadow-xs ${theme.eyebrowBg} ${theme.eyebrowColor}`}
                   style={{ '--d': '0ms' } as React.CSSProperties}
                 >
                   <Sparkles className="w-3.5 h-3.5 shrink-0" />
@@ -383,7 +383,7 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
             {[
               {
                 id: 'hr' as ProductId,
-                name: 'Ravo HR',
+                name: 'ravoHR',
                 subtitle: 'HR & Payroll in One Place',
                 icon: Users,
                 activeBorder: 'border-2 border-[#278642] dark:border-[#2E8B45] ring-2 ring-[#278642]/20 dark:ring-[#2E8B45]/30 shadow-md bg-white dark:bg-[#0D2115]',

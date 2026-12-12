@@ -61,7 +61,7 @@ export const HRFeatureSection: React.FC<HRFeatureSectionProps> = ({ onOpenDemo }
       desc: 'Hikvision fingerprint and face devices send punches straight in. Track leave, overtime and shifts, then close the month.',
       highlight: 'Hikvision Punch Sync',
       cards: [
-        { title: 'Fingerprint & Face Devices', text: 'Hikvision devices send punches straight to Ravo HR. You can also upload device export files.' },
+        { title: 'Fingerprint & Face Devices', text: 'Hikvision devices send punches straight to ravoHR. You can also upload device export files.' },
         { title: 'Leave That Fits Your Rules', text: 'Annual and monthly leave, half days and short leave in hours. Monthly leave can cover absences automatically.' },
         { title: 'Overtime & Month Closing', text: 'Normal rate ×1.5 and holiday rate ×2.0 with an approval step, then attendance is closed before payroll.' }
       ]
@@ -69,10 +69,10 @@ export const HRFeatureSection: React.FC<HRFeatureSectionProps> = ({ onOpenDemo }
     {
       step: 3,
       title: '03. Calculate, Check, Approve',
-      desc: 'EPF, ETF and APIT are worked out from the official rates. A second person must approve before anything is paid.',
+      desc: 'Contributions and tax are worked out from your rules. A second person must approve before anything is paid.',
       highlight: 'Two-Person Check',
       cards: [
-        { title: 'EPF, ETF & APIT', text: 'EPF 8% / 12%, ETF 3% and APIT tax worked out automatically, to the rupee.' },
+        { title: 'Contributions & Tax', text: 'Worked out automatically from the rules you set, such as EPF 8% / 12%, ETF 3% and APIT in Sri Lanka.' },
         { title: 'Two-Person Approval', text: 'The person who prepares a payroll can never approve it. Every approver must confirm; a rejection needs a reason.' },
         { title: 'Advances & Loans', text: 'Salary advances and staff loans are taken off salary automatically.' }
       ]
@@ -85,7 +85,7 @@ export const HRFeatureSection: React.FC<HRFeatureSectionProps> = ({ onOpenDemo }
       cards: [
         { title: 'Locked Months', text: 'Payslips and figures can never be changed. Corrections go into the next month, so records match what was paid.' },
         { title: 'Payslips Your Way', text: 'Custom payslip layout, dot-matrix printing, and a prepared-by signature by hand or electronic.' },
-        { title: 'Reports & Exports', text: 'Salary summary, bank transfer sheet, EPF C-Form and ETF report, plus Excel, CSV and PDF exports.' }
+        { title: 'Reports & Exports', text: 'Salary summary, bank transfer sheet and statutory reports, plus Excel, CSV and PDF exports.' }
       ]
     }
   ];
@@ -103,10 +103,10 @@ export const HRFeatureSection: React.FC<HRFeatureSectionProps> = ({ onOpenDemo }
         <div className="max-w-3xl mb-12">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold text-[#278642] dark:text-[#65C94B] bg-[#E8F5EB] dark:bg-[#163823] border border-[#278642]/20 dark:border-[#278642]/40 mb-3">
             <Users className="w-3.5 h-3.5" />
-            <span>Ravo HR · HR & Payroll for Sri Lanka</span>
+            <span>ravoHR · Customizable HR & Payroll</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#10271D] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
-            HR and payroll, built for Sri Lankan companies.
+            HR and payroll, customized to how your company works.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#566359] dark:text-[#9FB1A5] leading-relaxed">
             {hrDetails.summary}
@@ -178,10 +178,10 @@ export const HRFeatureSection: React.FC<HRFeatureSectionProps> = ({ onOpenDemo }
           </div>
         </div>
 
-        {/* What makes Ravo HR special: bento grid of live-feeling product snippets */}
+        {/* What makes ravoHR special: bento grid of live-feeling product snippets */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
           <h3 className="text-2xl sm:text-3xl font-bold text-[#10271D] dark:text-[#F8FAFC] tracking-tight" style={{ textWrap: 'balance' }}>
-            What makes Ravo HR special
+            What makes ravoHR special
           </h3>
           <button
             type="button"

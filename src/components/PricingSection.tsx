@@ -67,10 +67,10 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenDemo }) =>
               className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#10271D] dark:text-[#F8FAFC] tracking-tight leading-[1.1]"
               style={{ textWrap: 'balance' }}
             >
-              Ravo HR pricing that grows with your team.
+              ravoHR pricing that grows with your team.
             </h2>
             <p className="mt-4 max-w-[60ch] text-base sm:text-lg text-[#566359] dark:text-[#9FB1A5] leading-relaxed">
-              Every plan includes every feature. You only choose how many employees you manage. Prices are in Sri Lankan rupees, per month.
+              Every plan includes every feature. You only choose how many employees you manage. Prices are in Sri Lankan rupees (LKR), per month.
             </p>
           </div>
 
@@ -156,7 +156,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenDemo }) =>
         </div>
 
         {/* Plan cards */}
-        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5" aria-label="Ravo HR plans">
+        <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5" aria-label="ravoHR plans">
           {HR_PRICING_PLANS.map((plan) => {
             const isActive = matchedPlan?.id === plan.id;
             const perEmployee = isActive ? Math.round(plan.monthlyPrice / count) : null;
@@ -274,7 +274,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenDemo }) =>
           <div className="lg:col-span-4">
             <h3 className="text-xl font-bold text-[#10271D] dark:text-[#F8FAFC] tracking-tight">Included in every plan</h3>
             <p className="mt-2 text-sm text-[#566359] dark:text-[#9FB1A5] leading-relaxed">
-              Launch or Expand, you get the same Ravo HR. Nothing is held back for bigger plans.
+              Launch or Expand, you get the same ravoHR. Nothing is held back for bigger plans.
             </p>
             <a
               href="#product-hr"

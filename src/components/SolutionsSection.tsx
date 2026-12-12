@@ -22,7 +22,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
         'Food operations require speed at the cash register during morning and lunch peaks, coupled with precise ingredient depletion tracking and cashier shift accountability.',
       recommendedProducts: [
         { name: 'Ravo POS', id: 'pos' as ProductId, color: '#7756D9' },
-        { name: 'Ravo HR', id: 'hr' as ProductId, color: '#278642' }
+        { name: 'ravoHR', id: 'hr' as ProductId, color: '#278642' }
       ],
       benefits: [
         'Rapid touch-order entries with modifier buttons',
@@ -38,7 +38,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
         'Fuel dealers face continuous inventory volatility. Consolidating underground tank dip readings with pump dispenser meters stops stock shrinkage before it impacts margins.',
       recommendedProducts: [
         { name: 'Ravo Fuel', id: 'fuel' as ProductId, color: '#0284C7' },
-        { name: 'Ravo HR', id: 'hr' as ProductId, color: '#278642' }
+        { name: 'ravoHR', id: 'hr' as ProductId, color: '#278642' }
       ],
       benefits: [
         'Live dip and electronic tank capacity tracking',
@@ -49,14 +49,14 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
     {
       icon: Building2,
       title: 'Growing Enterprises',
-      tagline: 'Accurate Sri Lankan payroll, people and files in one place',
+      tagline: 'Customizable payroll, people and files in one place',
       description:
-        'As companies grow, Excel salary sheets and paper employee files become error-prone. Ravo HR brings people, attendance, leave and payroll into one system, with every change recorded in the audit log.',
-      recommendedProducts: [{ name: 'Ravo HR', id: 'hr' as ProductId, color: '#278642' }],
+        'As companies grow, Excel salary sheets and paper employee files become error-prone. ravoHR brings people, attendance, leave and payroll into one system, with every change recorded in the audit log.',
+      recommendedProducts: [{ name: 'ravoHR', id: 'hr' as ProductId, color: '#278642' }],
       benefits: [
         'Encrypted employee files with document checklists',
         'Two-person approval and locked months on every payroll',
-        'EPF 8% / 12%, ETF 3% and APIT from the official rates'
+        'Your own contribution and tax rules, with Sri Lankan EPF, ETF and APIT built in'
       ]
     }
   ];

@@ -271,7 +271,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
                 onChange={handleChange}
                 className="w-full min-h-[44px] px-3.5 py-2.5 text-xs rounded-xl border border-[#CBD5E1] dark:border-slate-700 bg-white dark:bg-[#1E293B] text-[#0F172A] dark:text-[#F8FAFC] hover:border-[#94A3B8] dark:hover:border-slate-600 focus:outline-none focus:border-[#0284C7] focus:ring-2 focus:ring-[#0284C7]/20 transition-all cursor-pointer"
               >
-                <option value="hr">Ravo HR (HR & Payroll)</option>
+                <option value="hr">ravoHR (HR & Payroll)</option>
                 <option value="fuel">Ravo Fuel (Station Management)</option>
                 <option value="pos">Ravo POS (Bakery & Food Sales)</option>
                 <option value="all">Multiple Products / Enterprise Suite</option>

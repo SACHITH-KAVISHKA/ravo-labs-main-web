@@ -75,7 +75,7 @@ export const WhyRavo: React.FC = () => {
           <div className="pt-4 md:pt-0 md:px-4">
             <span className="text-xs font-bold text-[#10271D] dark:text-[#F8FAFC] block">Modular Architecture</span>
             <p className="text-xs text-[#566359] dark:text-[#94A3B8] mt-1 leading-relaxed">
-              Deploy Ravo HR, Ravo Fuel, or Ravo POS independently, or unite multi-branch operations under a single corporate umbrella.
+              Deploy ravoHR, Ravo Fuel, or Ravo POS independently, or unite multi-branch operations under a single corporate umbrella.
             </p>
           </div>
           <div className="pt-4 md:pt-0 md:px-4 last:pr-0">

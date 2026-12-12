@@ -1,6 +1,6 @@
 # Ravo Labs website — design & motion rules
 
-Single-page marketing site for Ravo Labs (Ravo HR, Ravo Fuel, Ravo POS).
+Single-page marketing site for Ravo Labs (ravoHR, Ravo Fuel, Ravo POS).
 Stack: React 19 + Vite + Tailwind CSS v4 (`src/index.css` holds the theme tokens and shared utilities), Lucide icons.
 Run locally with `npm run dev` (port 3000). Check with `npm run lint` (tsc) and `npm run build`.
 
@@ -9,7 +9,7 @@ Consolidated from the project skills in `.claude/skills/` (frontend-design, web-
 ## Product truth
 - Product facts live in `src/data/products.ts` (`PRODUCTS_CONFIG`, `PRODUCT_DETAILS`, `HR_FEATURE_GROUPS`, `HR_PRICING_PLANS`, `FAQ_DATA`). Edit copy there, not in components.
 - Never invent stats, customer counts, discounts, "most popular" labels or policies. Numbers shown must come from real product facts.
-- Brand name is written "Ravo HR" (with a space), matching Ravo Fuel and Ravo POS.
+- The HR product is written "ravoHR" (one word, lowercase r). It is customizable for companies in any country; Sri Lankan EPF, ETF and APIT are built-in rules, not the limit of the product.
 
 ## Visual system
 - Colour: each product owns one accent. HR `#278642` (dark `#65C94B`), Fuel `#0284C7` (dark `#38BDF8`), POS `#7756D9` (dark `#A78BFA`). Deep ink `#10271D`, body `#566359`, muted `#68736B`, hairline `#E4E9E1` (dark `#1A3D27` / `#1E293B`). Secondary text on coloured surfaces is tinted from that hue, never grey.

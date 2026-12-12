@@ -16,7 +16,7 @@ interface ProductIndicatorItem {
 const INDICATOR_ITEMS: ProductIndicatorItem[] = [
   {
     id: 'hr',
-    name: 'Ravo HR',
+    name: 'ravoHR',
     tagline: 'HR & Payroll',
     color: '#278642',
     activeBg: 'bg-[#278642]',

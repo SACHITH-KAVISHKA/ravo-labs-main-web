@@ -30,13 +30,13 @@ const TESTIMONIALS_DATA: Testimonial[] = [
   {
     id: 't-hr',
     quote:
-      'Managing 320 shift workers across four regional distribution hubs used to mean five days of spreadsheet reconciliation every month-end. With Ravo HR’s biometric bridge and automated overtime formulas, our payroll cut-off now closes in four hours with zero discrepancy disputes.',
+      'Managing 320 shift workers across four regional distribution hubs used to mean five days of spreadsheet reconciliation every month-end. With ravoHR’s biometric bridge and automated overtime formulas, our payroll cut-off now closes in four hours with zero discrepancy disputes.',
     author: 'Arjuna Senanayake',
     role: 'Head of People Operations & Culture',
     company: 'Ceylon Logistics & Cold Chain Group',
     location: '4 Regional Hubs · 320 Team Members',
     product: 'hr',
-    productName: 'Ravo HR',
+    productName: 'ravoHR',
     metric: '4 Hours vs 5 Days',
     metricLabel: 'Monthly Payroll Reconciliation Time',
     avatarBg: 'bg-[#278642]',
@@ -75,7 +75,7 @@ const TESTIMONIALS_DATA: Testimonial[] = [
   {
     id: 't-enterprise',
     quote:
-      'We operate roadside fueling stations that also house high-turnover cafe bakeries. Having Ravo HR synchronize employee shifts alongside specialized Ravo Fuel pump logs and Ravo POS counters gave our executive leadership a connected operating picture without bloated ERP expenses.',
+      'We operate roadside fueling stations that also house high-turnover cafe bakeries. Having ravoHR synchronize employee shifts alongside specialized Ravo Fuel pump logs and Ravo POS counters gave our executive leadership a connected operating picture without bloated ERP expenses.',
     author: 'Damian Perera',
     role: 'Chief Operating Officer',
     company: 'Lakeside Retail & Hospitality Holdings',
@@ -237,7 +237,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
           >
             {[
               { id: 'all' as const, label: 'All Reviews', count: TESTIMONIALS_DATA.length },
-              { id: 'hr' as const, label: 'Ravo HR', count: 2 },
+              { id: 'hr' as const, label: 'ravoHR', count: 2 },
               { id: 'fuel' as const, label: 'Ravo Fuel', count: 2 },
               { id: 'pos' as const, label: 'Ravo POS', count: 2 }
             ].map((tab) => {

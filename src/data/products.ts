@@ -3,16 +3,16 @@ import { ProductTheme, ProductDetails, FAQItem } from '../types';
 export const PRODUCTS_CONFIG: Record<'hr' | 'fuel' | 'pos', ProductTheme> = {
   hr: {
     id: 'hr',
-    name: 'Ravo HR',
+    name: 'ravoHR',
     tagline: 'HR and payroll in one place',
-    eyebrow: 'RAVO HR · HR & PAYROLL FOR SRI LANKA',
+    eyebrow: 'ravoHR · Customizable HR & Payroll',
     headline: 'Payroll, people and files. All in one place.',
     description:
-      'Accurate Sri Lankan payroll with EPF, ETF and APIT, a two-person approval check, and payslips that can never be changed once approved.',
-    primaryCta: 'Explore Ravo HR',
+      'Customizable HR and payroll for companies in any country. Your own salary, contribution and tax rules, a two-person approval check, and payslips that can never be changed once approved.',
+    primaryCta: 'Explore ravoHR',
     secondaryCta: 'Book a Demo',
     benefits: [
-      { title: 'Payroll right to the rupee', description: 'EPF 8% / 12%, ETF 3% and APIT tax worked out automatically from the official rates.' },
+      { title: 'Your rules, any country', description: 'Set up the contributions and tax rules you need. Sri Lankan EPF, ETF and APIT come ready to use.' },
       { title: 'Two-person check', description: 'The person who prepares a payroll can never approve it. Every approver must confirm.' },
       { title: 'Locked months', description: 'Approved payslips and figures are frozen for good. Corrections go into the next month.' }
     ],
@@ -24,7 +24,7 @@ export const PRODUCTS_CONFIG: Record<'hr' | 'fuel' | 'pos', ProductTheme> = {
     cardBg: '#FFFFFF',
     isDark: false,
     status: 'Available for Guided Demo',
-    availabilityNote: 'Built for Sri Lankan companies. Replaces Excel salary sheets and paper files.'
+    availabilityNote: 'Customizable for any country. Replaces Excel salary sheets and paper files.'
   },
   fuel: {
     id: 'fuel',
@@ -81,15 +81,15 @@ export const PRODUCTS_CONFIG: Record<'hr' | 'fuel' | 'pos', ProductTheme> = {
 export const PRODUCT_DETAILS: Record<'hr' | 'fuel' | 'pos', ProductDetails> = {
   hr: {
     id: 'hr',
-    title: 'Ravo HR — HR and payroll in one place',
-    subtitle: 'HR & Payroll for Sri Lankan Companies',
+    title: 'ravoHR — HR and payroll in one place',
+    subtitle: 'Customizable HR & Payroll for Any Country',
     summary:
-      'Built for Sri Lankan companies. Ravo HR replaces Excel salary sheets and paper employee files with one system for people, attendance, leave, payroll, payslips and reports.',
-    industryTarget: 'Sri Lankan companies moving off Excel salary sheets and paper employee files.',
+      'Built to fit your company, wherever you operate. ravoHR replaces Excel salary sheets and paper employee files with one customizable system for people, attendance, leave, payroll, payslips and reports.',
+    industryTarget: 'Companies in any country moving off Excel salary sheets and paper employee files.',
     keyFeatures: [
       {
-        title: 'Payroll done right, to the rupee',
-        description: 'EPF 8% / 12%, ETF 3% and APIT tax are worked out automatically from the official rates. Each month runs in order: calculate, check, approve, lock.',
+        title: 'Payroll done right, in any country',
+        description: 'Set up the contributions and tax rules your country uses, and they are worked out automatically. Sri Lankan EPF 8% / 12%, ETF 3% and APIT come ready to use. Each month runs in order: calculate, check, approve, lock.',
         iconName: 'WalletCards'
       },
       {
@@ -109,7 +109,7 @@ export const PRODUCT_DETAILS: Record<'hr' | 'fuel' | 'pos', ProductDetails> = {
       },
       {
         title: 'Works with fingerprint and face devices',
-        description: 'Hikvision attendance devices send punches straight to Ravo HR. You can also upload device export files.',
+        description: 'Hikvision attendance devices send punches straight to ravoHR. You can also upload device export files.',
         iconName: 'Fingerprint'
       },
       {
@@ -269,7 +269,7 @@ export const HR_FEATURE_GROUPS: FeatureGroup[] = [
     items: [
       'Payslip layout you can customise; dot-matrix printing supported',
       'Prepared-by signature, signed by hand or as an electronic signature',
-      'Salary summary with saved views, bank transfer sheet, EPF C-Form, ETF report',
+      'Salary summary with saved views, bank transfer sheet, and statutory reports such as the Sri Lankan EPF C-Form and ETF report',
       'Payroll, attendance and team analysis: charts and Excel, CSV and PDF exports'
     ]
   },
@@ -314,7 +314,7 @@ export interface PricingPlan {
 
 export const HR_PLAN_FEATURES = ['Full feature access', 'All HR modules', 'Customer support'];
 
-/** Ravo HR monthly plans in Sri Lankan rupees (LKR), priced by employee count. */
+/** ravoHR monthly plans in Sri Lankan rupees (LKR), priced by employee count. */
 export const HR_PRICING_PLANS: PricingPlan[] = [
   { id: 'launch', name: 'Launch', minEmployees: 1, maxEmployees: 20, monthlyPrice: 7500, features: HR_PLAN_FEATURES },
   { id: 'grow', name: 'Grow', minEmployees: 21, maxEmployees: 50, monthlyPrice: 12500, features: HR_PLAN_FEATURES },
@@ -330,21 +330,21 @@ export const FAQ_DATA: FAQItem[] = [
     category: 'general',
     question: 'What is Ravo Labs?',
     answer:
-      'Ravo Labs is a software engineering company dedicated to building connected business software that simplifies everyday operations. We design purpose-built systems tailored for specific operational sectors, including HR and payroll for Sri Lankan companies (Ravo HR), fuel station management (Ravo Fuel), and food & retail point-of-sale (Ravo POS).'
+      'Ravo Labs is a software engineering company dedicated to building connected business software that simplifies everyday operations. We design purpose-built systems tailored for specific operational sectors, including customizable HR and payroll for companies in any country (ravoHR), fuel station management (Ravo Fuel), and food & retail point-of-sale (Ravo POS).'
   },
   {
     id: 'faq-2',
     category: 'general',
     question: 'Which products does Ravo Labs offer?',
     answer:
-      'Our primary product suite includes three focused solutions: Ravo HR for HR and payroll with EPF, ETF and APIT built in; Ravo Fuel for fuel station tank monitoring and shift reconciliation; and Ravo POS for bakeries, cafes, and food retailers.'
+      'Our primary product suite includes three focused solutions: ravoHR for customizable HR and payroll in any country; Ravo Fuel for fuel station tank monitoring and shift reconciliation; and Ravo POS for bakeries, cafes, and food retailers.'
   },
   {
     id: 'faq-3',
     category: 'hr',
-    question: 'Does Ravo HR calculate EPF, ETF and APIT automatically?',
+    question: 'Can ravoHR be used outside Sri Lanka?',
     answer:
-      'Yes. Ravo HR is built for Sri Lankan companies. EPF 8% / 12%, ETF 3% and APIT tax are worked out automatically from the official rates, and you can download the EPF C-Form, ETF report and bank transfer sheet each month.'
+      'Yes. ravoHR is customizable for companies in any country. You set up your own salary components, contributions and tax rules, and the Custom Rule Builder handles the rest without coding. Sri Lankan EPF 8% / 12%, ETF 3% and APIT come ready to use, with the EPF C-Form, ETF report and bank transfer sheet each month.'
   },
   {
     id: 'faq-3a',
@@ -356,16 +356,16 @@ export const FAQ_DATA: FAQItem[] = [
   {
     id: 'faq-3c',
     category: 'hr',
-    question: 'Can Ravo HR handle our own salary rules?',
+    question: 'Can ravoHR handle our own salary rules?',
     answer:
       'Yes, without any coding. There are 12 ways to calculate pay, including fixed, per day, quantity × rate, percentage, targets, tiers and daily sales incentives. The Custom Rule Builder handles commissions, dealer rates, incentives and allowances, and you can test a rule before switching it on.'
   },
   {
     id: 'faq-3b',
     category: 'hr',
-    question: 'Does Ravo HR work with our fingerprint or face attendance devices?',
+    question: 'Does ravoHR work with our fingerprint or face attendance devices?',
     answer:
-      'Yes. Hikvision fingerprint and face attendance devices send punches straight to Ravo HR. You can also upload device export files.'
+      'Yes. Hikvision fingerprint and face attendance devices send punches straight to ravoHR. You can also upload device export files.'
   },
   {
     id: 'faq-3d',
@@ -414,32 +414,32 @@ export const FAQ_DATA: FAQItem[] = [
     category: 'implementation',
     question: 'Are integrations available with existing hardware or biometric devices?',
     answer:
-      'Yes. Depending on your configuration and operational requirements, Ravo HR works with Hikvision fingerprint and face attendance devices (or their export files), while Ravo POS integrates with standard receipt printers, barcode scanners, and cash drawers.'
+      'Yes. Depending on your configuration and operational requirements, ravoHR works with Hikvision fingerprint and face attendance devices (or their export files), while Ravo POS integrates with standard receipt printers, barcode scanners, and cash drawers.'
   },
   {
     id: 'faq-8',
     category: 'general',
     question: 'How is pricing structured?',
     answer:
-      'Ravo HR has four monthly plans priced by employee count: Launch (1–20 employees) Rs. 7,500, Grow (21–50) Rs. 12,500, Scale (51–100) Rs. 18,500 and Expand (101–150) Rs. 25,000. For Ravo Fuel, Ravo POS, or Ravo HR with more than 150 employees, pricing follows your operational scope. Contact us for a proposal.'
+      'ravoHR has four monthly plans priced by employee count: Launch (1–20 employees) Rs. 7,500, Grow (21–50) Rs. 12,500, Scale (51–100) Rs. 18,500 and Expand (101–150) Rs. 25,000. For Ravo Fuel, Ravo POS, or ravoHR with more than 150 employees, pricing follows your operational scope. Contact us for a proposal.'
   },
   {
     id: 'faq-8a',
     category: 'pricing',
-    question: 'Are any Ravo HR features locked to bigger plans?',
+    question: 'Are any ravoHR features locked to bigger plans?',
     answer:
       'No. Every plan includes full feature access, all HR modules and customer support. The only difference between plans is how many employees you can manage.'
   },
   {
     id: 'faq-8b',
     category: 'pricing',
-    question: 'Which currency are Ravo HR prices in?',
-    answer: 'All Ravo HR prices are in Sri Lankan rupees (LKR) and charged per month.'
+    question: 'Which currency are ravoHR prices in?',
+    answer: 'All ravoHR prices are in Sri Lankan rupees (LKR) and charged per month.'
   },
   {
     id: 'faq-8c',
     category: 'pricing',
-    question: 'We have more than 150 employees. Can we use Ravo HR?',
+    question: 'We have more than 150 employees. Can we use ravoHR?',
     answer:
       'Yes. Book a demo or contact our team and we will prepare a quote for your company size.'
   },
@@ -448,7 +448,7 @@ export const FAQ_DATA: FAQItem[] = [
     category: 'pricing',
     question: 'How do we get started?',
     answer:
-      'Book a demo and we will walk you through Ravo HR. New companies then follow a guided "Getting Started" checklist to set up employees, salary rules and attendance.'
+      'Book a demo and we will walk you through ravoHR. New companies then follow a guided "Getting Started" checklist to set up employees, salary rules and attendance.'
   },
   {
     id: 'faq-9',
@@ -482,7 +482,7 @@ export const COMPANY_VALUES = [
 
 export const ROADMAP_ITEMS = [
   {
-    product: 'Ravo HR',
+    product: 'ravoHR',
     tier: 'Core Platform',
     status: 'Available for Guided Demo',
     statusColor: 'emerald',

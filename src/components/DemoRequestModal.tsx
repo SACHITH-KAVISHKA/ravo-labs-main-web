@@ -114,7 +114,7 @@ export const DemoRequestModal: React.FC<DemoRequestModalProps> = ({
             Book a Tailored Demo
           </h2>
           <p id="modal-description" className="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] mt-1.5 leading-relaxed">
-            Experience Ravo HR, Ravo Fuel, or Ravo POS configured for your exact business requirements.
+            Experience ravoHR, Ravo Fuel, or Ravo POS configured for your exact business requirements.
           </p>
         </div>
 

@@ -65,7 +65,7 @@ const PayrollSnippet: React.FC = () => {
     <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
       <div className={`${snippetBox} sm:col-span-3`}>
         <div className="flex items-center justify-between text-[11px] font-semibold text-[#68736B] dark:text-[#9FB1A5] mb-2">
-          <span>Payslip · October 2026</span>
+          <span>Sample payslip · Sri Lanka rules</span>
           <span>LKR</span>
         </div>
         <ul className="space-y-1.5">
@@ -243,11 +243,11 @@ const AuditSnippet: React.FC = () => (
 );
 
 export const HRBentoGrid: React.FC = () => (
-  <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4" aria-label="What makes Ravo HR special">
+  <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4" aria-label="What makes ravoHR special">
     <BentoCell
       icon={WalletCards}
-      title="Payroll done right, to the rupee"
-      description="EPF 8% / 12%, ETF 3% and APIT tax are worked out automatically from the official rates. Each month runs in order: calculate, check, approve, lock."
+      title="Payroll done right, in any country"
+      description="Set up the contributions and tax rules your country uses and they are worked out automatically. Each month runs in order: calculate, check, approve, lock."
       className="md:col-span-2 lg:col-span-4"
     >
       <PayrollSnippet />
@@ -279,7 +279,7 @@ export const HRBentoGrid: React.FC = () => (
     <BentoCell
       icon={Fingerprint}
       title="Fingerprint and face devices"
-      description="Hikvision devices send punches straight to Ravo HR. Device export files can be uploaded too."
+      description="Hikvision devices send punches straight to ravoHR. Device export files can be uploaded too."
       className="lg:col-span-2"
     >
       <PunchFeedSnippet />
@@ -303,7 +303,7 @@ export const HRBentoGrid: React.FC = () => (
   </ul>
 );
 
-/* --- Ravo HR in numbers (real product facts only) --- */
+/* --- ravoHR in numbers (real product facts only) --- */
 
 const NumberStat: React.FC<{ value: number; suffix?: string; label: string }> = ({ value, suffix = '', label }) => {
   const { ref, value: shown } = useCountUp<HTMLSpanElement>(value);

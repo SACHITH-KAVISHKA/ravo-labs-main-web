@@ -97,7 +97,7 @@ function AppContent() {
         {/* 5. Why Ravo Labs / Company Value Proposition */}
         <WhyRavo />
 
-        {/* 6. Individual Ravo HR, Ravo Fuel, and Ravo POS Feature Sections */}
+        {/* 6. Individual ravoHR, Ravo Fuel, and Ravo POS Feature Sections */}
         <HRFeatureSection onOpenDemo={() => handleOpenDemoModal('hr')} />
         <FuelFeatureSection onOpenDemo={() => handleOpenDemoModal('fuel')} />
         <POSFeatureSection onOpenDemo={() => handleOpenDemoModal('pos')} />
@@ -117,7 +117,7 @@ function AppContent() {
         {/* 10. Product Availability and Roadmap */}
         <ProductRoadmap />
 
-        {/* Ravo HR Pricing */}
+        {/* ravoHR Pricing */}
         <PricingSection onOpenDemo={() => handleOpenDemoModal('hr')} />
 
         {/* 10. Frequently Asked Questions */}

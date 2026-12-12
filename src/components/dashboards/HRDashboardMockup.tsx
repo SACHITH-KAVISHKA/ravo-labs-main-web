@@ -293,7 +293,7 @@ export const HRDashboardMockup: React.FC = () => {
 
       {/* Illustrative preview disclaimer footer */}
       <div className="bg-[#FAFCF8] dark:bg-[#07170E] border-t border-[#E4E9E1] dark:border-[#1A3D27] px-4 py-1.5 flex items-center justify-between text-[10px] text-[#68736B] dark:text-[#94A3B8]">
-        <span>Simulated illustrative interface · Ravo HR Core</span>
+        <span>Simulated illustrative interface · ravoHR Core</span>
         <span className="font-mono">EPF · ETF · APIT</span>
       </div>
     </div>

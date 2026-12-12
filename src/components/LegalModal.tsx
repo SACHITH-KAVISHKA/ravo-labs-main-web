@@ -167,7 +167,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             <div>
               <h3 className="font-bold text-sm text-[#10271D] dark:text-[#F8FAFC] mb-1">2. Attendance Devices & Company Data Separation</h3>
               <p>
-                In Ravo HR, Hikvision fingerprint and face attendance devices send punch records straight to Ravo HR, or you can upload device export files. Each company's data is kept in its own separate database, all files are stored encrypted, and the audit log records who changed what, and when.
+                In ravoHR, Hikvision fingerprint and face attendance devices send punch records straight to ravoHR, or you can upload device export files. Each company's data is kept in its own separate database, all files are stored encrypted, and the audit log records who changed what, and when.
               </p>
             </div>
 
@@ -190,7 +190,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             <div>
               <h3 className="font-bold text-sm text-[#10271D] dark:text-[#F8FAFC] mb-1">1. Commercial Scope & Licensing</h3>
               <p>
-                Ravo Labs software licenses are granted based on your specified operational scope (e.g. employee count tiers in Ravo HR, active nozzles in Ravo Fuel, and counter terminals in Ravo POS). Licenses include security patches and core system updates.
+                Ravo Labs software licenses are granted based on your specified operational scope (e.g. employee count tiers in ravoHR, active nozzles in Ravo Fuel, and counter terminals in Ravo POS). Licenses include security patches and core system updates.
               </p>
             </div>
 

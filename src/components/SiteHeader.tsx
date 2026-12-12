@@ -219,8 +219,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                       <Users className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="font-semibold text-xs text-[#10271D] dark:text-[#F8FAFC] block">Ravo HR</span>
-                      <span className="text-[11px] text-[#68736B] dark:text-[#94A3B8] line-clamp-1">HR & payroll for Sri Lankan companies</span>
+                      <span className="font-semibold text-xs text-[#10271D] dark:text-[#F8FAFC] block">ravoHR</span>
+                      <span className="text-[11px] text-[#68736B] dark:text-[#94A3B8] line-clamp-1">Customizable HR & payroll, any country</span>
                     </div>
                   </button>
 
@@ -410,7 +410,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                       <Users className="w-4 h-4" />
                     </div>
                     <div>
-                      <span className="block font-bold">Ravo HR</span>
+                      <span className="block font-bold">ravoHR</span>
                       <span className="text-xs font-normal text-[#566359] dark:text-[#94A3B8]">HR & Payroll</span>
                     </div>
                   </div>
@@ -484,7 +484,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                   style={{ '--i': 6 } as React.CSSProperties}
                   className="drawer-item block py-1 hover:text-[#2E8B45] dark:hover:text-[#65C94B]"
                 >
-                  Ravo HR Pricing
+                  ravoHR Pricing
                 </a>
                 <a
                   href="#faq"
