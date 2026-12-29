@@ -234,7 +234,7 @@ export const DemoBookingForm: React.FC<DemoBookingFormProps> = ({ initialProduct
             <span className="min-w-0 flex-1">
               <span className="flex items-center justify-between gap-2 text-xs">
                 <span className="font-bold text-[#10271D] dark:text-[#F8FAFC]">Ravo Labs</span>
-                <span className="text-[#68736B] dark:text-[#94A3B8]">just now</span>
+                <span className="text-[#566359] dark:text-[#94A3B8]">just now</span>
               </span>
               <span className="block truncate text-sm font-semibold text-[#10271D] dark:text-[#F8FAFC]">
                 We received your demo request{done.reference ? ` (${done.reference})` : ''}
@@ -244,7 +244,7 @@ export const DemoBookingForm: React.FC<DemoBookingFormProps> = ({ initialProduct
           <p className="mt-2 rounded-xl bg-white px-3 py-2 text-xs leading-relaxed text-[#566359] dark:bg-[#111827] dark:text-[#94A3B8]">
             Hello {done.firstName}, thanks for booking a demo. Our team will email you to pick a time.
           </p>
-          <p className="mt-2 truncate text-[11px] text-[#68736B] dark:text-[#94A3B8]">
+          <p className="mt-2 truncate text-xs text-[#566359] dark:text-[#94A3B8]">
             Sent to <span className="font-semibold text-[#10271D] dark:text-[#F8FAFC]">{done.email}</span>
           </p>
         </div>
@@ -283,8 +283,8 @@ export const DemoBookingForm: React.FC<DemoBookingFormProps> = ({ initialProduct
       <div role="status" aria-live="polite">
         <div className="mb-6">
           <div className="mb-2 flex items-center justify-between text-xs font-semibold">
-            <span className="text-[#278642] dark:text-[#65C94B]">All {TOTAL_STEPS} answered</span>
-            <span className="inline-flex items-center gap-1.5 text-[#68736B] dark:text-[#94A3B8]">
+            <span className="text-[#1E6B34] dark:text-[#65C94B]">All {TOTAL_STEPS} answered</span>
+            <span className="inline-flex items-center gap-1.5 text-[#566359] dark:text-[#94A3B8]">
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> Sending
             </span>
           </div>
@@ -309,7 +309,7 @@ export const DemoBookingForm: React.FC<DemoBookingFormProps> = ({ initialProduct
               </span>
               <span className="min-w-0 flex-1 truncate text-sm">
                 <span className="font-semibold text-[#10271D] dark:text-[#F8FAFC]">{row.q}</span>
-                <span className="text-[#68736B] dark:text-[#94A3B8]"> · {row.a}</span>
+                <span className="text-[#566359] dark:text-[#94A3B8]"> · {row.a}</span>
               </span>
               <span className="demo-tick flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#22A04B] text-white" aria-hidden="true">
                 <Check className="h-3.5 w-3.5" strokeWidth={3} />
@@ -332,7 +332,7 @@ export const DemoBookingForm: React.FC<DemoBookingFormProps> = ({ initialProduct
       {/* Progress */}
       <div className="mb-6">
         <div className="mb-2 flex items-center justify-between text-xs font-semibold">
-          <span className="text-[#278642] dark:text-[#65C94B]" aria-live="polite">
+          <span className="text-[#1E6B34] dark:text-[#65C94B]" aria-live="polite">
             Step {step + 1} of {TOTAL_STEPS}
           </span>
           {step === TOTAL_STEPS - 1 && (
@@ -395,7 +395,7 @@ export const DemoBookingForm: React.FC<DemoBookingFormProps> = ({ initialProduct
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-bold text-[#10271D] dark:text-[#F8FAFC]">{opt.label}</span>
-                      <span className="block text-xs text-[#68736B] dark:text-[#94A3B8]">{opt.hint}</span>
+                      <span className="block text-xs text-[#566359] dark:text-[#94A3B8]">{opt.hint}</span>
                     </span>
                     <span
                       className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-[border-color,background-color] duration-200 ${
@@ -438,7 +438,7 @@ export const DemoBookingForm: React.FC<DemoBookingFormProps> = ({ initialProduct
                       className="sr-only"
                     />
                     <span className="text-lg font-extrabold tabular-nums">{opt.label}</span>
-                    <span className={`text-xs ${selected ? 'text-[#D7F0DC]' : 'text-[#68736B] dark:text-[#94A3B8]'}`}>people</span>
+                    <span className={`text-xs ${selected ? 'text-[#D7F0DC]' : 'text-[#566359] dark:text-[#94A3B8]'}`}>people</span>
                   </label>
                 );
               })}
@@ -479,7 +479,7 @@ export const DemoBookingForm: React.FC<DemoBookingFormProps> = ({ initialProduct
               error={errors.workEmail}
               required
             />
-            <p className="mt-2 text-xs text-[#68736B] dark:text-[#94A3B8]">We'll send your confirmation here.</p>
+            <p className="mt-2 text-xs text-[#566359] dark:text-[#94A3B8]">We'll send your confirmation here.</p>
           </div>
         )}
 
@@ -509,12 +509,24 @@ export const DemoBookingForm: React.FC<DemoBookingFormProps> = ({ initialProduct
                   onChange={updateContact}
                   aria-invalid={!!errors.agreeToPolicy}
                   aria-describedby={errors.agreeToPolicy ? `${uid}-agreeToPolicy-error` : undefined}
-                  className="mt-0.5 h-4 w-4 cursor-pointer rounded border-[#C9D3C5] text-[#278642] focus:ring-[#278642] dark:border-slate-600"
+                  className="mt-0.5 h-4 w-4 cursor-pointer rounded border-[#C9D3C5] text-[#1E6B34] focus:ring-[#278642] dark:border-slate-600"
                 />
                 <span className="text-sm leading-snug text-[#566359] dark:text-[#94A3B8]">
                   Ravo Labs may contact me about this demo.
                 </span>
               </label>
+              <p className="pl-7 text-sm text-[#566359] dark:text-[#94A3B8]">
+                See how we use your details in our{' '}
+                <a
+                  href="/privacy"
+                  target="_blank"
+                  rel="noopener"
+                  className="font-semibold text-[#1E6B34] underline underline-offset-2 dark:text-[#65C94B]"
+                >
+                  privacy policy<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+                .
+              </p>
               {errors.agreeToPolicy && (
                 <p id={`${uid}-agreeToPolicy-error`} role="alert" className="mt-1 text-xs text-red-600 dark:text-red-400">
                   {errors.agreeToPolicy}
@@ -603,7 +615,7 @@ const Field: React.FC<FieldProps> = ({ id, label, error, optional, hideLabel, re
   <div>
     <label htmlFor={id} className={hideLabel ? 'sr-only' : 'mb-1.5 block text-sm font-semibold text-[#10271D] dark:text-[#F8FAFC]'}>
       {label}
-      {optional && <span className="ml-1 font-normal text-[#68736B] dark:text-[#94A3B8]">(optional)</span>}
+      {optional && <span className="ml-1 font-normal text-[#566359] dark:text-[#94A3B8]">(optional)</span>}
     </label>
     <input
       id={id}

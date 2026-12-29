@@ -37,7 +37,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
       description:
         'Fuel dealers face continuous inventory volatility. Consolidating underground tank dip readings with pump dispenser meters stops stock shrinkage before it impacts margins.',
       recommendedProducts: [
-        { name: 'Ravo Fuel', id: 'fuel' as ProductId, color: '#0284C7' },
+        { name: 'Ravo Fuel', id: 'fuel' as ProductId, color: '#0369A1' },
         { name: 'ravoHR', id: 'hr' as ProductId, color: '#278642' }
       ],
       benefits: [
@@ -72,7 +72,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-16">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#2E8B45] dark:text-[#65C94B] mb-3 block">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#1E6B34] dark:text-[#65C94B] mb-3 block">
             Target Industry Workflows
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#10271D] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
@@ -94,13 +94,13 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
               >
                 <div>
                   <div className="w-12 h-12 rounded-xl bg-[#F6F8F3] dark:bg-[#1E293B] text-[#10271D] dark:text-[#F8FAFC] flex items-center justify-center mb-5">
-                    <Icon className="w-6 h-6 text-[#2E8B45] dark:text-[#65C94B]" />
+                    <Icon className="w-6 h-6 text-[#1E6B34] dark:text-[#65C94B]" />
                   </div>
 
                   <h3 className="text-xl font-bold text-[#10271D] dark:text-[#F8FAFC] tracking-tight">
                     {uc.title}
                   </h3>
-                  <p className="text-xs font-semibold text-[#2E8B45] dark:text-[#65C94B] mt-0.5">
+                  <p className="text-xs font-semibold text-[#1E6B34] dark:text-[#65C94B] mt-0.5">
                     {uc.tagline}
                   </p>
                   <p className="text-xs text-[#566359] dark:text-[#94A3B8] mt-3 leading-relaxed">
@@ -109,7 +109,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
 
                   {/* Connected Recommended Products */}
                   <div className="mt-5 pt-4 border-t border-[#E4E9E1] dark:border-[#1E293B]">
-                    <span className="text-[10px] uppercase font-bold text-[#68736B] dark:text-[#94A3B8] tracking-wider block mb-2">
+                    <span className="text-xs uppercase font-bold text-[#566359] dark:text-[#94A3B8] tracking-wider block mb-2">
                       Recommended Suite
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -117,7 +117,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
                         <button
                           key={p.id}
                           onClick={() => onSelectProduct(p.id)}
-                          className="px-2.5 py-1 rounded-md text-[11px] font-semibold text-white transition-opacity hover:opacity-90 flex items-center gap-1 cursor-pointer"
+                          className="px-2.5 py-1 rounded-md text-xs font-semibold text-white transition-opacity hover:opacity-90 flex items-center gap-1 cursor-pointer"
                           style={{ backgroundColor: p.color }}
                         >
                           <span>{p.name}</span>
@@ -131,7 +131,7 @@ export const SolutionsSection: React.FC<SolutionsSectionProps> = ({
                   <div className="mt-5 pt-4 border-t border-[#E4E9E1] dark:border-[#1E293B] space-y-2">
                     {uc.benefits.map((b, bIdx) => (
                       <div key={bIdx} className="flex items-start gap-2 text-xs text-[#17251D] dark:text-[#F8FAFC]">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#2E8B45] dark:text-[#65C94B] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1E6B34] dark:text-[#65C94B] shrink-0 mt-0.5" />
                         <span>{b}</span>
                       </div>
                     ))}

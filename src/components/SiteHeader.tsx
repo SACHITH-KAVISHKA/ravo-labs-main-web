@@ -206,7 +206,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                 aria-haspopup="true"
               >
                 <span>Products</span>
-                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isProductsDropdownOpen ? 'rotate-180 text-[#2E8B45]' : ''}`} />
+                <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${isProductsDropdownOpen ? 'rotate-180 text-[#1E6B34]' : ''}`} />
               </button>
 
               {/* Dropdown Menu */}
@@ -216,7 +216,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                   className="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-80 bg-white dark:bg-[#111827] rounded-2xl shadow-2xl border border-[#E4E9E1] dark:border-[#1E293B] p-3 space-y-1 z-50 animate-in fade-in slide-in-from-top-2 duration-150"
                   role="menu"
                 >
-                  <div className="px-3 py-1.5 text-[11px] font-semibold text-[#68736B] dark:text-[#94A3B8] uppercase tracking-wider">
+                  <div className="px-3 py-1.5 text-xs font-semibold text-[#566359] dark:text-[#94A3B8] uppercase tracking-wider">
                     Core Business Software
                   </div>
 
@@ -225,12 +225,12 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                     className="w-full min-h-[44px] flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F2F8F4] dark:hover:bg-[#0F2417] transition-colors text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E8B45]"
                     role="menuitem"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#E8F5EB] dark:bg-[#0F2417] text-[#278642] dark:text-[#65C94B] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
+                    <div className="w-8 h-8 rounded-lg bg-[#E8F5EB] dark:bg-[#0F2417] text-[#1E6B34] dark:text-[#65C94B] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
                       <Users className="w-4 h-4" />
                     </div>
                     <div>
                       <span className="font-semibold text-xs text-[#10271D] dark:text-[#F8FAFC] block">ravoHR</span>
-                      <span className="text-[11px] text-[#68736B] dark:text-[#94A3B8] line-clamp-1">Customizable HR & payroll, any country</span>
+                      <span className="text-xs text-[#566359] dark:text-[#94A3B8] line-clamp-1">Customizable HR & payroll, any country</span>
                     </div>
                   </button>
 
@@ -239,12 +239,12 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                     className="w-full min-h-[44px] flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F0F7FF] dark:hover:bg-[#0C1E30] transition-colors text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7]"
                     role="menuitem"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] dark:bg-[#0C1E30] text-[#0284C7] dark:text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
+                    <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] dark:bg-[#0C1E30] text-[#0369A1] dark:text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
                       <Fuel className="w-4 h-4" />
                     </div>
                     <div>
                       <span className="font-semibold text-xs text-[#10271D] dark:text-[#F8FAFC] block">Ravo Fuel</span>
-                      <span className="text-[11px] text-[#68736B] dark:text-[#94A3B8] line-clamp-1">Tank monitoring & pump shift logs</span>
+                      <span className="text-xs text-[#566359] dark:text-[#94A3B8] line-clamp-1">Tank monitoring & pump shift logs</span>
                     </div>
                   </button>
 
@@ -253,20 +253,20 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                     className="w-full min-h-[44px] flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#F7F4FF] dark:hover:bg-[#18102B] transition-colors text-left group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7756D9]"
                     role="menuitem"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-[#F3EEFF] dark:bg-[#18102B] text-[#7756D9] dark:text-[#A78BFA] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
+                    <div className="w-8 h-8 rounded-lg bg-[#F3EEFF] dark:bg-[#18102B] text-[#5F41BD] dark:text-[#A78BFA] flex items-center justify-center shrink-0 mt-0.5 group-hover:scale-105 transition-transform">
                       <ShoppingBag className="w-4 h-4" />
                     </div>
                     <div>
                       <span className="font-semibold text-xs text-[#10271D] dark:text-[#F8FAFC] block">Ravo POS</span>
-                      <span className="text-[11px] text-[#68736B] dark:text-[#94A3B8] line-clamp-1">Bakery, cafe & restaurant sales</span>
+                      <span className="text-xs text-[#566359] dark:text-[#94A3B8] line-clamp-1">Bakery, cafe & restaurant sales</span>
                     </div>
                   </button>
 
-                  <div className="pt-2 mt-1 border-t border-[#E4E9E1] dark:border-[#1E293B] px-2 flex items-center justify-between text-[11px]">
+                  <div className="pt-2 mt-1 border-t border-[#E4E9E1] dark:border-[#1E293B] px-2 flex items-center justify-between text-xs">
                     <a
                       href="#products"
                       onClick={() => setIsProductsDropdownOpen(false)}
-                      className="min-h-[44px] text-[#2E8B45] dark:text-[#65C94B] font-semibold hover:underline flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E8B45] rounded"
+                      className="min-h-[44px] text-[#1E6B34] dark:text-[#65C94B] font-semibold hover:underline flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2E8B45] rounded"
                     >
                       <span>Explore all 3 products</span>
                       <ArrowRight className="w-3 h-3" />
@@ -407,7 +407,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
 
               {/* Product Selector Cards */}
               <div className="space-y-2 mt-6">
-                <span className="text-[11px] font-bold text-[#68736B] dark:text-[#94A3B8] uppercase tracking-wider block">
+                <span className="text-xs font-bold text-[#566359] dark:text-[#94A3B8] uppercase tracking-wider block">
                   Select Core Product
                 </span>
                 <button
@@ -416,7 +416,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                   className="drawer-item w-full flex items-center justify-between p-3.5 rounded-xl bg-[#F2F8F4] dark:bg-[#0F2417] text-left text-sm font-semibold text-[#183124] dark:text-[#E8F5EB] border border-transparent dark:border-[#1A3D27]"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#E8F5EB] dark:bg-[#163823] text-[#278642] dark:text-[#65C94B] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-[#E8F5EB] dark:bg-[#163823] text-[#1E6B34] dark:text-[#65C94B] flex items-center justify-center">
                       <Users className="w-4 h-4" />
                     </div>
                     <div>
@@ -424,16 +424,16 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                       <span className="text-xs font-normal text-[#566359] dark:text-[#94A3B8]">HR & Payroll</span>
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-[#278642] dark:text-[#65C94B]" />
+                  <ArrowRight className="w-4 h-4 text-[#1E6B34] dark:text-[#65C94B]" />
                 </button>
 
                 <button
                   onClick={() => handleProductClick('fuel')}
                   style={{ '--i': 1 } as React.CSSProperties}
-                  className="drawer-item w-full flex items-center justify-between p-3.5 rounded-xl bg-[#F0F7FF] dark:bg-[#0C1E30] text-left text-sm font-semibold text-[#0284C7] dark:text-[#38BDF8] border border-transparent dark:border-[#133252]"
+                  className="drawer-item w-full flex items-center justify-between p-3.5 rounded-xl bg-[#F0F7FF] dark:bg-[#0C1E30] text-left text-sm font-semibold text-[#0369A1] dark:text-[#38BDF8] border border-transparent dark:border-[#133252]"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] dark:bg-[#081F33] text-[#0284C7] dark:text-[#38BDF8] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] dark:bg-[#081F33] text-[#0369A1] dark:text-[#38BDF8] flex items-center justify-center">
                       <Fuel className="w-4 h-4" />
                     </div>
                     <div>
@@ -441,16 +441,16 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                       <span className="text-xs font-normal text-neutral-600 dark:text-[#94A3B8]">Fuel Station Platform</span>
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-[#0284C7] dark:text-[#38BDF8]" />
+                  <ArrowRight className="w-4 h-4 text-[#0369A1] dark:text-[#38BDF8]" />
                 </button>
 
                 <button
                   onClick={() => handleProductClick('pos')}
                   style={{ '--i': 2 } as React.CSSProperties}
-                  className="drawer-item w-full flex items-center justify-between p-3.5 rounded-xl bg-[#F7F4FF] dark:bg-[#18102B] text-left text-sm font-semibold text-[#7756D9] dark:text-[#A78BFA] border border-transparent dark:border-[#2C1C4E]"
+                  className="drawer-item w-full flex items-center justify-between p-3.5 rounded-xl bg-[#F7F4FF] dark:bg-[#18102B] text-left text-sm font-semibold text-[#5F41BD] dark:text-[#A78BFA] border border-transparent dark:border-[#2C1C4E]"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#F3EEFF] dark:bg-[#231540] text-[#7756D9] dark:text-[#A78BFA] flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-lg bg-[#F3EEFF] dark:bg-[#231540] text-[#5F41BD] dark:text-[#A78BFA] flex items-center justify-center">
                       <ShoppingBag className="w-4 h-4" />
                     </div>
                     <div>
@@ -458,7 +458,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                       <span className="text-xs font-normal text-neutral-600 dark:text-[#94A3B8]">Bakery & Food Sales</span>
                     </div>
                   </div>
-                  <ArrowRight className="w-4 h-4 text-[#7756D9] dark:text-[#A78BFA]" />
+                  <ArrowRight className="w-4 h-4 text-[#5F41BD] dark:text-[#A78BFA]" />
                 </button>
               </div>
 
@@ -518,7 +518,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
               <div className="pt-6 mt-6 border-t border-[#E4E9E1] dark:border-[#1E293B] flex items-center justify-between">
                 <div>
                   <span className="text-xs font-bold text-[#17251D] dark:text-[#F8FAFC] block">Interface Theme</span>
-                  <span className="text-[11px] text-[#68736B] dark:text-[#94A3B8] block">Switch light or dark appearance</span>
+                  <span className="text-xs text-[#566359] dark:text-[#94A3B8] block">Switch light or dark appearance</span>
                 </div>
                 <ThemeToggle showLabel={true} />
               </div>

@@ -86,12 +86,12 @@ export const POSDashboardMockup: React.FC = () => {
           </div>
           <div className="h-4 w-px bg-[#E4E9E1] dark:bg-[#2C1C4E] mx-1" />
           <div className="flex items-center gap-1.5 text-[11px] font-semibold text-[#29213D] dark:text-[#F8FAFC]">
-            <ShoppingBag className="w-3.5 h-3.5 text-[#7756D9] dark:text-[#A78BFA]" />
+            <ShoppingBag className="w-3.5 h-3.5 text-[#5F41BD] dark:text-[#A78BFA]" />
             <span>Ravo POS · Counter Terminal #01 (Bakery & Café)</span>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 font-mono text-[10px]">
+        <div className="flex items-center gap-2 font-mono text-[11px]">
           <span className="bg-white dark:bg-[#18102B] border border-[#E4E9E1] dark:border-[#2C1C4E] px-2 py-0.5 rounded text-[#29213D] dark:text-[#F8FAFC]">
             Cashier: Clara V.
           </span>
@@ -114,7 +114,7 @@ export const POSDashboardMockup: React.FC = () => {
                 className={`px-3 py-1 rounded-lg text-[11px] font-medium transition-colors shrink-0 ${
                   selectedCategory === cat
                     ? 'bg-[#7756D9] text-white shadow-sm'
-                    : 'bg-white dark:bg-[#1F1538] border border-[#E4E9E1] dark:border-[#2C1C4E] text-[#68736B] dark:text-[#A78BFA] hover:text-[#29213D] dark:hover:text-white'
+                    : 'bg-white dark:bg-[#1F1538] border border-[#E4E9E1] dark:border-[#2C1C4E] text-[#566359] dark:text-[#A78BFA] hover:text-[#29213D] dark:hover:text-white'
                 }`}
               >
                 {cat}
@@ -132,9 +132,9 @@ export const POSDashboardMockup: React.FC = () => {
               >
                 <div>
                   <div className="flex items-start justify-between gap-1">
-                    <span className="text-[10px] text-[#68736B] dark:text-[#94A3B8] font-medium">{item.category}</span>
+                    <span className="text-[11px] text-[#566359] dark:text-[#94A3B8] font-medium">{item.category}</span>
                     {item.badge && (
-                      <span className="text-[9px] font-semibold text-[#7756D9] dark:text-[#A78BFA] bg-[#F7F4FF] dark:bg-[#7756D9]/30 px-1.5 py-0.2 rounded">
+                      <span className="text-[11px] font-semibold text-[#5F41BD] dark:text-[#A78BFA] bg-[#F7F4FF] dark:bg-[#7756D9]/30 px-1.5 py-0.2 rounded">
                         {item.badge}
                       </span>
                     )}
@@ -145,10 +145,10 @@ export const POSDashboardMockup: React.FC = () => {
                 </div>
 
                 <div className="mt-2.5 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between font-mono">
-                  <span className="font-bold text-[#7756D9] dark:text-[#A78BFA] text-xs">
+                  <span className="font-bold text-[#5F41BD] dark:text-[#A78BFA] text-xs">
                     {formatCurrency(item.price)}
                   </span>
-                  <span className="w-5 h-5 rounded-md bg-[#F7F4FF] dark:bg-[#7756D9]/30 group-hover:bg-[#7756D9] group-hover:text-white text-[#7756D9] dark:text-[#A78BFA] flex items-center justify-center transition-colors">
+                  <span className="w-5 h-5 rounded-md bg-[#F7F4FF] dark:bg-[#7756D9]/30 group-hover:bg-[#7756D9] group-hover:text-white text-[#5F41BD] dark:text-[#A78BFA] flex items-center justify-center transition-colors">
                     <Plus className="w-3 h-3" />
                   </span>
                 </div>
@@ -157,12 +157,12 @@ export const POSDashboardMockup: React.FC = () => {
           </div>
 
           {/* Quick Shortcuts */}
-          <div className="bg-[#F7F4FF] dark:bg-[#18102B] rounded-xl p-2.5 border border-[#7756D9]/15 dark:border-[#7756D9]/30 flex items-center justify-between text-[10px]">
+          <div className="bg-[#F7F4FF] dark:bg-[#18102B] rounded-xl p-2.5 border border-[#7756D9]/15 dark:border-[#7756D9]/30 flex items-center justify-between text-[11px]">
             <span className="text-[#29213D] dark:text-[#F8FAFC] font-medium flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#7756D9] dark:text-[#A78BFA]" />
+              <Sparkles className="w-3.5 h-3.5 text-[#5F41BD] dark:text-[#A78BFA]" />
               Tap item to add to live guest bill
             </span>
-            <span className="text-[#7756D9] dark:text-[#A78BFA] font-mono font-semibold">Touch Optimised</span>
+            <span className="text-[#5F41BD] dark:text-[#A78BFA] font-mono font-semibold">Touch Optimised</span>
           </div>
         </div>
 
@@ -172,11 +172,11 @@ export const POSDashboardMockup: React.FC = () => {
             <div className="flex items-center justify-between pb-2 border-b border-[#E4E9E1] dark:border-[#2C1C4E]">
               <div>
                 <span className="font-bold text-xs text-[#29213D] dark:text-[#F8FAFC] block">Current Order #108</span>
-                <span className="text-[10px] text-[#68736B] dark:text-[#94A3B8]">Dine-in / Counter Tab</span>
+                <span className="text-[11px] text-[#566359] dark:text-[#94A3B8]">Dine-in / Counter Tab</span>
               </div>
               <button
                 onClick={() => setCart([])}
-                className="text-[10px] text-[#68736B] dark:text-[#94A3B8] hover:text-red-600 dark:hover:text-red-400 transition-colors flex items-center gap-1"
+                className="text-[11px] text-[#566359] dark:text-[#94A3B8] hover:text-red-600 dark:hover:text-red-400 transition-colors flex items-center gap-1"
                 disabled={cart.length === 0}
               >
                 <Trash2 className="w-3 h-3" />
@@ -187,10 +187,10 @@ export const POSDashboardMockup: React.FC = () => {
             {/* Cart Items List */}
             <div className="divide-y divide-[#E4E9E1] dark:divide-[#2C1C4E] max-h-[180px] overflow-y-auto mt-1">
               {cart.length === 0 ? (
-                <div className="py-8 text-center text-[#68736B] dark:text-[#94A3B8]">
-                  <ShoppingBag className="w-8 h-8 mx-auto text-[#7756D9]/40 mb-1" />
+                <div className="py-8 text-center text-[#566359] dark:text-[#94A3B8]">
+                  <ShoppingBag className="w-8 h-8 mx-auto text-[#5F41BD]/40 mb-1" />
                   <p className="text-[11px]">Ticket is empty</p>
-                  <p className="text-[10px] text-slate-400 dark:text-slate-500 mt-0.5">Click any menu item to begin</p>
+                  <p className="text-[11px] text-slate-400 dark:text-slate-500 mt-0.5">Click any menu item to begin</p>
                 </div>
               ) : (
                 cart.map((item) => (
@@ -199,7 +199,7 @@ export const POSDashboardMockup: React.FC = () => {
                       <span className="font-medium text-[#29213D] dark:text-[#F8FAFC] block truncate text-[11px]">
                         {item.name}
                       </span>
-                      <span className="text-[10px] text-[#68736B] dark:text-[#94A3B8] font-mono">
+                      <span className="text-[11px] text-[#566359] dark:text-[#94A3B8] font-mono">
                         {formatCurrency(item.price)} each
                       </span>
                     </div>
@@ -207,7 +207,7 @@ export const POSDashboardMockup: React.FC = () => {
                     <div className="flex items-center gap-1.5 shrink-0">
                       <button
                         onClick={() => setCart(updateQuantity(cart, item.id, -1))}
-                        className="w-5 h-5 rounded border border-[#E4E9E1] dark:border-[#2C1C4E] hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-[#68736B] dark:text-[#94A3B8]"
+                        className="w-5 h-5 rounded border border-[#E4E9E1] dark:border-[#2C1C4E] hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-[#566359] dark:text-[#94A3B8]"
                         aria-label="Decrease quantity"
                       >
                         <Minus className="w-2.5 h-2.5" />
@@ -217,7 +217,7 @@ export const POSDashboardMockup: React.FC = () => {
                       </span>
                       <button
                         onClick={() => setCart(updateQuantity(cart, item.id, 1))}
-                        className="w-5 h-5 rounded border border-[#E4E9E1] dark:border-[#2C1C4E] hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-[#68736B] dark:text-[#94A3B8]"
+                        className="w-5 h-5 rounded border border-[#E4E9E1] dark:border-[#2C1C4E] hover:bg-slate-100 dark:hover:bg-white/10 flex items-center justify-center text-[#566359] dark:text-[#94A3B8]"
                         aria-label="Increase quantity"
                       >
                         <Plus className="w-2.5 h-2.5" />
@@ -234,17 +234,17 @@ export const POSDashboardMockup: React.FC = () => {
 
           {/* Subtotals & Pay Action */}
           <div className="border-t border-[#E4E9E1] dark:border-[#2C1C4E] pt-2.5 space-y-1.5 font-mono">
-            <div className="flex justify-between text-[11px] text-[#68736B] dark:text-[#94A3B8]">
+            <div className="flex justify-between text-[11px] text-[#566359] dark:text-[#94A3B8]">
               <span>Subtotal:</span>
               <span className="tabular-nums text-[#29213D] dark:text-[#F8FAFC]">{formatCurrency(subtotal)}</span>
             </div>
-            <div className="flex justify-between text-[11px] text-[#68736B] dark:text-[#94A3B8]">
+            <div className="flex justify-between text-[11px] text-[#566359] dark:text-[#94A3B8]">
               <span>Tax (8% VAT):</span>
               <span className="tabular-nums text-[#29213D] dark:text-[#F8FAFC]">{formatCurrency(tax)}</span>
             </div>
             <div className="flex justify-between text-sm font-bold text-[#29213D] dark:text-[#F8FAFC] pt-1 border-t border-dashed border-slate-200 dark:border-slate-800">
               <span>Total Due:</span>
-              <span className="text-[#7756D9] dark:text-[#A78BFA] text-base tabular-nums">{formatCurrency(total)}</span>
+              <span className="text-[#5F41BD] dark:text-[#A78BFA] text-base tabular-nums">{formatCurrency(total)}</span>
             </div>
 
             {/* Payment & Action Button */}
@@ -274,9 +274,9 @@ export const POSDashboardMockup: React.FC = () => {
       </div>
 
       {/* Illustrative Footer */}
-      <div className="bg-[#F7F4FF] dark:bg-[#0F0A1C] border-t border-[#E4E9E1] dark:border-[#2C1C4E] px-4 py-1.5 flex items-center justify-between text-[10px] text-[#68736B] dark:text-[#94A3B8]">
+      <div className="bg-[#F7F4FF] dark:bg-[#0F0A1C] border-t border-[#E4E9E1] dark:border-[#2C1C4E] px-4 py-1.5 flex items-center justify-between text-[11px] text-[#566359] dark:text-[#94A3B8]">
         <span>Illustrative POS preview · Real-time client-side calculation</span>
-        <span className="font-mono text-[#7756D9] dark:text-[#A78BFA]">Terminal Sync: Active</span>
+        <span className="font-mono text-[#5F41BD] dark:text-[#A78BFA]">Terminal Sync: Active</span>
       </div>
     </div>
   );

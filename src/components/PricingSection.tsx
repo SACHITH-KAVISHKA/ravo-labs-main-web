@@ -123,7 +123,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenDemo }) =>
                 className="pricing-range mt-4 w-full"
                 style={{ '--fill': `${sliderFill}%` } as React.CSSProperties}
               />
-              <div className="mt-1 flex justify-between text-[11px] font-medium text-[#68736B] dark:text-[#9FB1A5] tabular-nums">
+              <div className="mt-1 flex justify-between text-xs font-medium text-[#566359] dark:text-[#9FB1A5] tabular-nums">
                 <span>1</span>
                 <span>50</span>
                 <span>100</span>
@@ -174,9 +174,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenDemo }) =>
                 <div aria-hidden="true" className="spotlight-layer pointer-events-none absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
 
                 <div className="relative flex items-start justify-between gap-2">
-                  <h3 className="text-xl font-bold text-[#278642] dark:text-[#65C94B] tracking-tight">{plan.name}</h3>
+                  <h3 className="text-xl font-bold text-[#1E6B34] dark:text-[#65C94B] tracking-tight">{plan.name}</h3>
                   <span
-                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-semibold transition-all duration-300 ${
+                    className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold transition-all duration-300 ${
                       isActive
                         ? 'opacity-100 translate-y-0 bg-[#278642] text-white'
                         : 'opacity-0 -translate-y-1 bg-transparent text-transparent'
@@ -187,7 +187,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenDemo }) =>
                     Fits your team
                   </span>
                 </div>
-                <p className="relative mt-1 text-sm text-[#68736B] dark:text-[#9FB1A5] tabular-nums">
+                <p className="relative mt-1 text-sm text-[#566359] dark:text-[#9FB1A5] tabular-nums">
                   {plan.minEmployees}–{plan.maxEmployees} employees
                 </p>
 
@@ -195,9 +195,9 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenDemo }) =>
                   <span className="text-lg font-bold">Rs.</span>
                   <span className="text-4xl font-extrabold tracking-tight tabular-nums">{formatRupees(plan.monthlyPrice)}</span>
                 </p>
-                <p className="relative text-sm text-[#68736B] dark:text-[#9FB1A5]">per month</p>
+                <p className="relative text-sm text-[#566359] dark:text-[#9FB1A5]">per month</p>
 
-                <p className="relative mt-2 min-h-[1.25rem] text-xs font-medium text-[#278642] dark:text-[#65C94B] tabular-nums">
+                <p className="relative mt-2 min-h-[1.25rem] text-xs font-medium text-[#1E6B34] dark:text-[#65C94B] tabular-nums">
                   {perEmployee !== null && (
                     <span key={count} className="price-swap block">
                       About Rs. {formatRupees(perEmployee)} per employee for {count}
@@ -208,7 +208,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenDemo }) =>
                 <ul className="relative mt-4 pt-5 border-t border-[#E4E9E1] dark:border-[#1A3D27] space-y-2.5 text-sm text-[#17251D] dark:text-[#E8F5EB]">
                   {plan.features.map((feature) => (
                     <li key={feature} className="flex items-center gap-2">
-                      <CircleCheck className="w-4 h-4 text-[#278642] dark:text-[#65C94B] shrink-0" />
+                      <CircleCheck className="w-4 h-4 text-[#1E6B34] dark:text-[#65C94B] shrink-0" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -248,7 +248,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenDemo }) =>
               <h3 className="text-lg font-bold tracking-tight flex flex-wrap items-center gap-2">
                 More than {HR_PRICING_MAX_LISTED} employees?
                 {needsQuote && (
-                  <span className="price-swap inline-flex items-center gap-1 rounded-full bg-[#65C94B] text-[#10271D] px-2 py-0.5 text-[11px] font-semibold">
+                  <span className="price-swap inline-flex items-center gap-1 rounded-full bg-[#65C94B] text-[#10271D] px-2 py-0.5 text-xs font-semibold">
                     <Check className="w-3 h-3" />
                     Fits your team
                   </span>
@@ -278,7 +278,7 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenDemo }) =>
             </p>
             <a
               href="#product-hr"
-              className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#278642] dark:text-[#65C94B] hover:underline underline-offset-4 group/link"
+              className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-[#1E6B34] dark:text-[#65C94B] hover:underline underline-offset-4 group/link"
             >
               See every feature
               <ArrowRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-0.5" />
@@ -287,18 +287,18 @@ export const PricingSection: React.FC<PricingSectionProps> = ({ onOpenDemo }) =>
           <ul className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
             {HR_FEATURE_GROUPS.map((group) => (
               <li key={group.title} className="flex items-start gap-2.5 text-sm">
-                <CircleCheck className="w-4 h-4 mt-0.5 text-[#278642] dark:text-[#65C94B] shrink-0" />
+                <CircleCheck className="w-4 h-4 mt-0.5 text-[#1E6B34] dark:text-[#65C94B] shrink-0" />
                 <span>
                   <span className="font-semibold text-[#10271D] dark:text-[#F8FAFC]">{group.title}</span>
-                  <span className="block text-xs text-[#68736B] dark:text-[#9FB1A5] mt-0.5">{group.items[0]}</span>
+                  <span className="block text-xs text-[#566359] dark:text-[#9FB1A5] mt-0.5">{group.items[0]}</span>
                 </span>
               </li>
             ))}
             <li className="flex items-start gap-2.5 text-sm">
-              <Users className="w-4 h-4 mt-0.5 text-[#278642] dark:text-[#65C94B] shrink-0" />
+              <Users className="w-4 h-4 mt-0.5 text-[#1E6B34] dark:text-[#65C94B] shrink-0" />
               <span>
                 <span className="font-semibold text-[#10271D] dark:text-[#F8FAFC]">Customer support</span>
-                <span className="block text-xs text-[#68736B] dark:text-[#9FB1A5] mt-0.5">Help button with support tickets and live chat</span>
+                <span className="block text-xs text-[#566359] dark:text-[#9FB1A5] mt-0.5">Help button with support tickets and live chat</span>
               </span>
             </li>
           </ul>

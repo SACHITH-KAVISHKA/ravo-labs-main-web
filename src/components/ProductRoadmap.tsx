@@ -17,14 +17,14 @@ export const ProductRoadmap: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-16">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#2E8B45] dark:text-[#65C94B] mb-3 block">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#1E6B34] dark:text-[#65C94B] mb-3 block">
             Product Status & Horizon
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#10271D] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
-            Transparent product availability & active roadmap.
+            What is ready now, and what comes next.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#566359] dark:text-[#94A3B8] leading-relaxed">
-            We maintain an honest, verifiable status matrix for all Ravo Labs software modules so you know exactly which features are ready for guided pilots.
+            This list shows which Ravo Labs products you can see in a guided demo today, and which are still being built.
           </p>
         </div>
 
@@ -39,13 +39,13 @@ export const ProductRoadmap: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between gap-2 mb-4">
-                    <span className="font-mono text-[11px] text-[#68736B] dark:text-[#94A3B8] font-semibold">
+                    <span className="font-mono text-xs text-[#566359] dark:text-[#94A3B8] font-semibold">
                       {item.tier}
                     </span>
                     <span
-                      className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full ${
+                      className={`text-xs font-bold px-2.5 py-0.5 rounded-full ${
                         isDemo
-                          ? 'bg-[#E8F5EB] dark:bg-[#278642]/20 text-[#278642] dark:text-[#65C94B] border border-[#278642]/20 dark:border-[#278642]/40'
+                          ? 'bg-[#E8F5EB] dark:bg-[#278642]/20 text-[#1E6B34] dark:text-[#65C94B] border border-[#278642]/20 dark:border-[#278642]/40'
                           : 'bg-sky-50 dark:bg-sky-950/40 text-sky-700 dark:text-sky-300 border border-sky-200 dark:border-sky-800'
                       }`}
                     >
@@ -58,13 +58,13 @@ export const ProductRoadmap: React.FC = () => {
                   </h3>
 
                   <div className="space-y-2">
-                    <span className="text-[10px] uppercase font-bold text-[#68736B] dark:text-[#94A3B8] tracking-wider block">
+                    <span className="text-xs uppercase font-bold text-[#566359] dark:text-[#94A3B8] tracking-wider block">
                       Feature Status Check
                     </span>
                     <ul className="space-y-1.5 text-xs text-[#17251D] dark:text-[#F8FAFC]">
                       {item.features.map((feat, fIdx) => (
                         <li key={fIdx} className="flex items-center gap-2">
-                          <Check className="w-3.5 h-3.5 text-[#2E8B45] dark:text-[#65C94B] shrink-0" />
+                          <Check className="w-3.5 h-3.5 text-[#1E6B34] dark:text-[#65C94B] shrink-0" />
                           <span className="truncate">{feat}</span>
                         </li>
                       ))}
@@ -72,7 +72,7 @@ export const ProductRoadmap: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-[#E4E9E1] dark:border-slate-800 text-[11px] text-[#68736B] dark:text-[#94A3B8] flex items-center justify-between">
+                <div className="mt-6 pt-4 border-t border-[#E4E9E1] dark:border-slate-800 text-xs text-[#566359] dark:text-[#94A3B8] flex items-center justify-between">
                   <span>{isDemo ? 'Evaluation ready' : 'Under development'}</span>
                   <span className="font-mono font-semibold text-[#10271D] dark:text-[#F8FAFC]">v2026.1</span>
                 </div>

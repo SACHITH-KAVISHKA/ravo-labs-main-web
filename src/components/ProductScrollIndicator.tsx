@@ -28,7 +28,7 @@ const INDICATOR_ITEMS: ProductIndicatorItem[] = [
     name: 'Ravo Fuel',
     tagline: 'Station Operations',
     color: '#0284C7',
-    activeBg: 'bg-[#0284C7]',
+    activeBg: 'bg-[#0369A1]',
     ringColor: 'ring-[#0284C7]/30',
     icon: Fuel
   },
@@ -133,7 +133,7 @@ export const ProductScrollIndicator: React.FC = () => {
                 </div>
                 <div>
                   <span className="font-bold block leading-none">{item.name}</span>
-                  <span className="text-[10px] text-neutral-300 dark:text-neutral-400 font-normal leading-tight">
+                  <span className="text-xs text-neutral-300 dark:text-neutral-400 font-normal leading-tight">
                     {item.tagline}
                   </span>
                 </div>

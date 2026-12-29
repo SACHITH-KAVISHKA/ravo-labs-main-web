@@ -58,6 +58,24 @@ html.dark body {
   outline-offset: 2px;
 }
 
+/* First Tab stop: jumps past the header */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  background: #10271D;
+  color: #FFFFFF;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
 /* Accessible focus outlines for brand sections */
 #product-fuel :focus-visible {
   outline-color: #0284C7;

@@ -47,8 +47,8 @@ export const FuelFeatureSection: React.FC<FuelFeatureSectionProps> = ({ onOpenDe
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold text-[#0284C7] dark:text-[#38BDF8] bg-[#EFF6FF] dark:bg-[#081F33] border border-[#BFDBFE] dark:border-[#0284C7]/40 mb-3">
-            <Fuel className="w-3.5 h-3.5 text-[#0284C7] dark:text-[#38BDF8]" />
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold text-[#0369A1] dark:text-[#38BDF8] bg-[#EFF6FF] dark:bg-[#081F33] border border-[#BFDBFE] dark:border-[#0284C7]/40 mb-3">
+            <Fuel className="w-3.5 h-3.5 text-[#0369A1] dark:text-[#38BDF8]" />
             <span>Ravo Fuel · Station Operations & Inventory</span>
           </div>
           <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
@@ -63,7 +63,7 @@ export const FuelFeatureSection: React.FC<FuelFeatureSectionProps> = ({ onOpenDe
         <div className="bg-[#F8FAFC] dark:bg-[#0C1E30] border border-[#E2E8F0] dark:border-[#133252] rounded-2xl p-6 lg:p-8 mb-16 shadow-md">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-[#E2E8F0] dark:border-[#133252]">
             <div>
-              <span className="text-xs font-bold uppercase tracking-wider text-[#0284C7] dark:text-[#38BDF8] block">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#0369A1] dark:text-[#38BDF8] block">
                 Interactive Tank Telemetry & Capacity Simulator
               </span>
               <h3 className="text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC] mt-0.5">
@@ -83,7 +83,7 @@ export const FuelFeatureSection: React.FC<FuelFeatureSectionProps> = ({ onOpenDe
               <button
                 type="button"
                 onClick={() => setTankAdjustment((prev) => Math.min(prev + 4000, 5000))}
-                className="px-3.5 py-2 bg-[#EFF6FF] dark:bg-[#081F33] hover:bg-[#DBEAFE] dark:hover:bg-[#0c2e4d] active:scale-95 text-[#0284C7] dark:text-[#38BDF8] border border-[#BFDBFE] dark:border-[#0284C7]/40 rounded-xl text-xs font-semibold transition-all duration-150 cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7]"
+                className="px-3.5 py-2 bg-[#EFF6FF] dark:bg-[#081F33] hover:bg-[#DBEAFE] dark:hover:bg-[#0c2e4d] active:scale-95 text-[#0369A1] dark:text-[#38BDF8] border border-[#BFDBFE] dark:border-[#0284C7]/40 rounded-xl text-xs font-semibold transition-all duration-150 cursor-pointer shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7]"
               >
                 +4,000L (Bowser Inflow)
               </button>
@@ -91,7 +91,7 @@ export const FuelFeatureSection: React.FC<FuelFeatureSectionProps> = ({ onOpenDe
                 <button
                   type="button"
                   onClick={() => setTankAdjustment(0)}
-                  className="p-2 text-[#64748B] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] active:scale-90 transition-all duration-150 cursor-pointer"
+                  className="p-2 text-[#475569] dark:text-[#94A3B8] hover:text-[#0F172A] dark:hover:text-[#F8FAFC] active:scale-90 transition-all duration-150 cursor-pointer"
                   title="Reset simulator"
                   aria-label="Reset tank simulator"
                 >
@@ -116,8 +116,8 @@ export const FuelFeatureSection: React.FC<FuelFeatureSectionProps> = ({ onOpenDe
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-xs text-[#0F172A] dark:text-[#F8FAFC] truncate">{tank.name}</span>
                     <span
-                      className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded transition-colors duration-200 ${
-                        isLow ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-[#EFF6FF] dark:bg-[#081F33] text-[#0284C7] dark:text-[#38BDF8] border border-[#BFDBFE] dark:border-[#0284C7]/40'
+                      className={`text-xs font-mono font-bold px-2 py-0.5 rounded transition-colors duration-200 ${
+                        isLow ? 'bg-red-50 text-red-700 border border-red-200' : 'bg-[#EFF6FF] dark:bg-[#081F33] text-[#0369A1] dark:text-[#38BDF8] border border-[#BFDBFE] dark:border-[#0284C7]/40'
                       }`}
                     >
                       {pct}%
@@ -128,7 +128,7 @@ export const FuelFeatureSection: React.FC<FuelFeatureSectionProps> = ({ onOpenDe
                     <span className="text-xl font-bold text-[#0F172A] dark:text-[#F8FAFC] tabular-nums">
                       {currentVol.toLocaleString()} L
                     </span>
-                    <span className="text-xs text-[#64748B] dark:text-[#94A3B8]">
+                    <span className="text-xs text-[#475569] dark:text-[#94A3B8]">
                       / {tank.capacity.toLocaleString()} L Max
                     </span>
                   </div>
@@ -141,7 +141,7 @@ export const FuelFeatureSection: React.FC<FuelFeatureSectionProps> = ({ onOpenDe
                     />
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-[#64748B] dark:text-[#94A3B8] pt-1">
+                  <div className="flex items-center justify-between text-xs text-[#475569] dark:text-[#94A3B8] pt-1">
                     <span>Ullage (Remaining Space):</span>
                     <span className="font-mono text-[#0F172A] dark:text-[#F8FAFC] font-bold">{(tank.capacity - currentVol).toLocaleString()} L</span>
                   </div>
@@ -162,7 +162,7 @@ export const FuelFeatureSection: React.FC<FuelFeatureSectionProps> = ({ onOpenDe
             <div className="space-y-4">
               {fuelDetails.keyFeatures.map((feat, idx) => (
                 <div key={idx} className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#F8FAFC] dark:hover:bg-[#0C1E30] transition-colors border border-transparent hover:border-[#E2E8F0] dark:hover:border-[#133252]">
-                  <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] dark:bg-[#081F33] text-[#0284C7] dark:text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5 border border-[#BFDBFE] dark:border-[#0284C7]/40">
+                  <div className="w-8 h-8 rounded-lg bg-[#EFF6FF] dark:bg-[#081F33] text-[#0369A1] dark:text-[#38BDF8] flex items-center justify-center shrink-0 mt-0.5 border border-[#BFDBFE] dark:border-[#0284C7]/40">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>
@@ -177,7 +177,7 @@ export const FuelFeatureSection: React.FC<FuelFeatureSectionProps> = ({ onOpenDe
               <button
                 type="button"
                 onClick={onOpenDemo}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-[#0284C7] hover:bg-[#0369a1] transition-all shadow-md active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7]"
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-sm font-semibold text-white bg-[#0369A1] hover:bg-[#075985] transition-all shadow-md active:scale-[0.98] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0284C7]"
               >
                 <span>Discuss Fuel Station Management</span>
                 <ArrowRight className="w-4 h-4" />

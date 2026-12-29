@@ -1,4 +1,5 @@
 import type { DemoFormData } from './validation';
+import { COMPANY } from '../data/company';
 
 /**
  * The ravoHR platform (Team360) receives demo requests, emails them to
@@ -8,7 +9,7 @@ import type { DemoFormData } from './validation';
 export const DEMO_API_URL: string =
   import.meta.env.VITE_DEMO_API_URL ?? '/hr/api/public/v1/demo-requests';
 
-export const SALES_EMAIL = 'contact@ravolabs.com';
+export const SALES_EMAIL = COMPANY.email;
 
 export type DemoSubmitResult =
   | { ok: true; reference: string }

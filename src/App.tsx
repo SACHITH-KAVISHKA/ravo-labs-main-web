@@ -11,7 +11,6 @@ import { FuelFeatureSection } from './components/features/FuelFeatureSection';
 import { POSFeatureSection } from './components/features/POSFeatureSection';
 import { SolutionsSection } from './components/SolutionsSection';
 import { HowItWorks } from './components/HowItWorks';
-import { TestimonialsSection } from './components/TestimonialsSection';
 import { ProductRoadmap } from './components/ProductRoadmap';
 import { PricingSection } from './components/PricingSection';
 import { FAQSection } from './components/FAQSection';
@@ -21,6 +20,8 @@ import { DemoRequestModal } from './components/DemoRequestModal';
 import { ProductScrollIndicator } from './components/ProductScrollIndicator';
 import { SantaSleigh, Snowfall } from './components/ChristmasDecor';
 import { isChristmasSeason } from './utils/season';
+import { PolicyPage } from './components/PolicyPage';
+import { policyAtPath } from './data/policies';
 
 const CHRISTMAS = isChristmasSeason();
 
@@ -73,6 +74,8 @@ function AppContent() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F6F8F3] dark:bg-[#0B0F17] text-[#17251D] dark:text-[#F8FAFC] selection:bg-[#2E8B45]/20 selection:text-[#10271D] dark:selection:bg-[#2E8B45]/40 dark:selection:text-[#F8FAFC] transition-colors duration-200">
+      <a href="#main-content" className="skip-link">Skip to content</a>
+
       {/* 1 & 2. Unified Sticky Header with Announcement Bar */}
       <header className="sticky top-0 z-40 shadow-xs">
         <AnnouncementBar />
@@ -82,7 +85,7 @@ function AppContent() {
         />
       </header>
 
-      <main className="flex-1">
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         {/* 3. Interactive Three-Product Hero Showcase */}
         <ProductHero
           activeProductId={activeProductId}
@@ -114,9 +117,6 @@ function AppContent() {
 
         {/* 8. Company Capabilities & Approach: How It Works */}
         <HowItWorks />
-
-        {/* 9. Customer Testimonials & Field Results Carousel */}
-        <TestimonialsSection onOpenDemo={handleOpenDemoModal} />
 
         {/* 10. Product Availability and Roadmap */}
         <ProductRoadmap />
@@ -158,9 +158,11 @@ function AppContent() {
 }
 
 export default function App() {
+  const policy = policyAtPath(window.location.pathname);
+
   return (
     <ThemeProvider>
-      <AppContent />
+      {policy ? <PolicyPage policy={policy} /> : <AppContent />}
     </ThemeProvider>
   );
 }

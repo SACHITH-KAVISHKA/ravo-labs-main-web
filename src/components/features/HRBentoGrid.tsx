@@ -33,7 +33,7 @@ const BentoCell: React.FC<BentoCellProps> = ({ icon: Icon, title, description, c
   >
     <div aria-hidden="true" className="spotlight-layer pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
     <div className="relative flex items-start gap-3">
-      <div className="w-9 h-9 rounded-xl bg-[#E8F5EB] dark:bg-[#163823] text-[#278642] dark:text-[#65C94B] flex items-center justify-center shrink-0">
+      <div className="w-9 h-9 rounded-xl bg-[#E8F5EB] dark:bg-[#163823] text-[#1E6B34] dark:text-[#65C94B] flex items-center justify-center shrink-0">
         <Icon className="w-4 h-4" aria-hidden="true" />
       </div>
       <div className="min-w-0">
@@ -64,7 +64,7 @@ const PayrollSnippet: React.FC = () => {
   return (
     <div className="grid grid-cols-1 sm:grid-cols-5 gap-3">
       <div className={`${snippetBox} sm:col-span-3`}>
-        <div className="flex items-center justify-between text-[11px] font-semibold text-[#68736B] dark:text-[#9FB1A5] mb-2">
+        <div className="flex items-center justify-between text-xs font-semibold text-[#566359] dark:text-[#9FB1A5] mb-2">
           <span>Sample payslip · Sri Lanka rules</span>
           <span>LKR</span>
         </div>
@@ -77,7 +77,7 @@ const PayrollSnippet: React.FC = () => {
                   row.tone === 'minus'
                     ? 'text-[#B4432D] dark:text-[#F28B74]'
                     : row.tone === 'employer'
-                    ? 'text-[#278642] dark:text-[#65C94B]'
+                    ? 'text-[#1E6B34] dark:text-[#65C94B]'
                     : 'text-[#10271D] dark:text-[#F8FAFC]'
                 }`}
               >
@@ -88,12 +88,12 @@ const PayrollSnippet: React.FC = () => {
           ))}
           <li className="flex items-center justify-between gap-3 pt-1.5 border-t border-dashed border-[#DCE3D9] dark:border-[#1A3D27]">
             <span className="text-[#566359] dark:text-[#9FB1A5]">APIT</span>
-            <span className="font-medium text-[#68736B] dark:text-[#9FB1A5]">From official tax table</span>
+            <span className="font-medium text-[#566359] dark:text-[#9FB1A5]">From official tax table</span>
           </li>
         </ul>
       </div>
       <div className={`${snippetBox} sm:col-span-2 flex flex-col justify-between gap-3`}>
-        <span className="text-[11px] font-semibold text-[#68736B] dark:text-[#9FB1A5]">Monthly run</span>
+        <span className="text-xs font-semibold text-[#566359] dark:text-[#9FB1A5]">Monthly run</span>
         <ol className="space-y-2">
           {steps.map((step, index) => (
             <li key={step} className="flex items-center gap-2">
@@ -121,15 +121,15 @@ const ApprovalSnippet: React.FC = () => (
     ].map((person) => (
       <li key={person.role} className="flex items-center justify-between gap-2">
         <span>
-          <span className="block text-[11px] text-[#68736B] dark:text-[#9FB1A5]">{person.role}</span>
+          <span className="block text-xs text-[#566359] dark:text-[#9FB1A5]">{person.role}</span>
           <span className="font-semibold text-[#10271D] dark:text-[#F8FAFC]">{person.name}</span>
         </span>
         {person.done ? (
-          <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F5EB] dark:bg-[#163823] px-2 py-0.5 text-[11px] font-semibold text-[#278642] dark:text-[#65C94B]">
+          <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F5EB] dark:bg-[#163823] px-2 py-0.5 text-xs font-semibold text-[#1E6B34] dark:text-[#65C94B]">
             <Check className="w-3 h-3" /> Confirmed
           </span>
         ) : (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF6E5] dark:bg-[#3A2A0C] px-2 py-0.5 text-[11px] font-semibold text-[#9A6200] dark:text-[#F5C46B]">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF6E5] dark:bg-[#3A2A0C] px-2 py-0.5 text-xs font-semibold text-[#9A6200] dark:text-[#F5C46B]">
             <span className="soft-pulse w-1.5 h-1.5 rounded-full bg-current" /> Waiting
           </span>
         )}
@@ -151,18 +151,18 @@ const LockedMonthsSnippet: React.FC = () => (
           className={`rounded-lg border px-2 py-2 text-center ${
             m.locked
               ? 'border-[#278642]/30 bg-white dark:bg-[#0D2115] text-[#10271D] dark:text-[#F8FAFC]'
-              : 'border-dashed border-[#DCE3D9] dark:border-[#1A3D27] text-[#68736B] dark:text-[#9FB1A5]'
+              : 'border-dashed border-[#DCE3D9] dark:border-[#1A3D27] text-[#566359] dark:text-[#9FB1A5]'
           }`}
         >
           <span className="block font-semibold">{m.month}</span>
-          <span className="mt-1 inline-flex items-center gap-1 text-[10px] font-semibold">
-            {m.locked ? <Lock className="w-2.5 h-2.5 text-[#278642] dark:text-[#65C94B]" /> : <Clock3 className="w-2.5 h-2.5" />}
+          <span className="mt-1 inline-flex items-center gap-1 text-xs font-semibold">
+            {m.locked ? <Lock className="w-2.5 h-2.5 text-[#1E6B34] dark:text-[#65C94B]" /> : <Clock3 className="w-2.5 h-2.5" />}
             {m.locked ? 'Locked' : 'Open'}
           </span>
         </div>
       ))}
     </div>
-    <p className="mt-2.5 text-[11px] text-[#68736B] dark:text-[#9FB1A5]">Sep correction → added to Oct payroll</p>
+    <p className="mt-2.5 text-xs text-[#566359] dark:text-[#9FB1A5]">Sep correction → added to Oct payroll</p>
   </div>
 );
 
@@ -176,10 +176,10 @@ const RuleSnippet: React.FC = () => (
     <div className="flex flex-wrap items-center gap-1.5">
       <span className="rounded-md bg-white dark:bg-[#0D2115] border border-[#E4E9E1] dark:border-[#1A3D27] px-1.5 py-0.5 font-semibold text-[#10271D] dark:text-[#F8FAFC]">Pay</span>
       <span className="text-[#566359] dark:text-[#9FB1A5]">commission</span>
-      <span className="font-semibold text-[#278642] dark:text-[#65C94B]">+ 2%</span>
+      <span className="font-semibold text-[#1E6B34] dark:text-[#65C94B]">+ 2%</span>
     </div>
     <div className="flex items-center justify-between pt-2 border-t border-[#E4E9E1] dark:border-[#1A3D27]">
-      <span className="font-semibold text-[#278642] dark:text-[#65C94B]">Test rule</span>
+      <span className="font-semibold text-[#1E6B34] dark:text-[#65C94B]">Test rule</span>
       <span className="inline-flex h-4 w-7 items-center rounded-full bg-[#DCE3D9] dark:bg-[#1A3D27] p-0.5">
         <span className="h-3 w-3 rounded-full bg-white shadow-sm" />
       </span>
@@ -203,9 +203,9 @@ const PunchFeedSnippet: React.FC = () => (
         <span className="min-w-0 truncate flex items-center gap-1.5">
           {index === 0 && <span className="soft-pulse w-1.5 h-1.5 rounded-full bg-[#278642] dark:bg-[#65C94B] shrink-0" />}
           <span className="font-semibold text-[#10271D] dark:text-[#F8FAFC]">{punch.name}</span>
-          <span className="text-[#68736B] dark:text-[#9FB1A5]"> · {punch.method}</span>
+          <span className="text-[#566359] dark:text-[#9FB1A5]"> · {punch.method}</span>
         </span>
-        <span className="font-mono tabular-nums text-[#278642] dark:text-[#65C94B] shrink-0">{punch.time}</span>
+        <span className="font-mono tabular-nums text-[#1E6B34] dark:text-[#65C94B] shrink-0">{punch.time}</span>
       </li>
     ))}
   </ul>
@@ -215,9 +215,9 @@ const SeparationSnippet: React.FC = () => (
   <div className={`${snippetBox} grid grid-cols-3 gap-2`}>
     {['Company A', 'Company B', 'Company C'].map((company) => (
       <div key={company} className="rounded-lg bg-white dark:bg-[#0D2115] border border-[#E4E9E1] dark:border-[#1A3D27] p-2.5 text-center">
-        <Database className="w-4 h-4 mx-auto text-[#278642] dark:text-[#65C94B]" />
+        <Database className="w-4 h-4 mx-auto text-[#1E6B34] dark:text-[#65C94B]" />
         <span className="mt-1.5 block font-semibold text-[#10271D] dark:text-[#F8FAFC] truncate">{company}</span>
-        <span className="mt-0.5 inline-flex items-center gap-1 text-[10px] text-[#68736B] dark:text-[#9FB1A5]">
+        <span className="mt-0.5 inline-flex items-center gap-1 text-xs text-[#566359] dark:text-[#9FB1A5]">
           <Lock className="w-2.5 h-2.5" /> Encrypted
         </span>
       </div>
@@ -236,7 +236,7 @@ const AuditSnippet: React.FC = () => (
         <span className="min-w-0 truncate text-[#566359] dark:text-[#9FB1A5]">
           <span className="font-semibold text-[#10271D] dark:text-[#F8FAFC]">{entry.who}</span> {entry.what}
         </span>
-        <span className="shrink-0 tabular-nums text-[#68736B] dark:text-[#9FB1A5]">{entry.when}</span>
+        <span className="shrink-0 tabular-nums text-[#566359] dark:text-[#9FB1A5]">{entry.when}</span>
       </li>
     ))}
   </ul>
@@ -262,8 +262,8 @@ export const HRBentoGrid: React.FC = () => (
     </BentoCell>
     <BentoCell
       icon={Lock}
-      title="Locked months never change"
-      description="Approved payslips and figures are frozen for good. Corrections go into the next month."
+      title="Locked months stay locked"
+      description="Once locked, a month cannot be reopened. Corrections go into the next month."
       className="lg:col-span-2"
     >
       <LockedMonthsSnippet />

@@ -18,7 +18,7 @@ export const AnnouncementBar: React.FC<AnnouncementBarProps> = ({ onLearnMore })
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
         <div className="flex-1 flex items-center justify-center gap-2 text-center">
-          <span className="hidden lg:inline-flex items-center gap-1 font-semibold text-[#65C94B] bg-[#2E8B45]/20 px-2 py-0.5 rounded text-[11px]">
+          <span className="hidden lg:inline-flex items-center gap-1 font-semibold text-[#65C94B] bg-[#2E8B45]/20 px-2 py-0.5 rounded text-xs">
             <Sparkles className="w-3 h-3" /> New Release
           </span>
           <span className="text-neutral-200 lg:hidden">
@@ -30,7 +30,7 @@ export const AnnouncementBar: React.FC<AnnouncementBarProps> = ({ onLearnMore })
           <a
             href="#products"
             onClick={onLearnMore}
-            className="inline-flex items-center min-h-[44px] py-1 gap-1 font-medium text-[#65C94B] hover:text-white underline underline-offset-2 ml-1 text-[11px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#65C94B] rounded"
+            className="inline-flex items-center min-h-[44px] py-1 gap-1 font-medium text-[#65C94B] hover:text-white underline underline-offset-2 ml-1 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#65C94B] rounded"
           >
             <span>View<span className="hidden lg:inline"> Family</span></span>
             <ArrowRight className="w-3 h-3" />

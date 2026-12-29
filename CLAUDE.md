@@ -8,11 +8,14 @@ Consolidated from the project skills in `.claude/skills/` (frontend-design, web-
 
 ## Product truth
 - Product facts live in `src/data/products.ts` (`PRODUCTS_CONFIG`, `PRODUCT_DETAILS`, `HR_FEATURE_GROUPS`, `HR_PRICING_PLANS`, `FAQ_DATA`). Edit copy there, not in components.
+- Never publish a customer review without that customer's written permission.
+- Policies live in `src/data/policies.ts` (pages `/privacy`, `/terms`, `/cookies`, `/refunds`); company facts in `src/data/company.ts`, where a `null` fact is left out (and `/refunds` stays unpublished until `REFUND_RULE` is set).
 - Never invent stats, customer counts, discounts, "most popular" labels or policies. Numbers shown must come from real product facts.
 - The HR product is written "ravoHR" (one word, lowercase r). It is customizable for companies in any country; Sri Lankan EPF, ETF and APIT are built-in rules, not the limit of the product.
 
 ## Visual system
 - Colour: each product owns one accent. HR `#278642` (dark `#65C94B`), Fuel `#0284C7` (dark `#38BDF8`), POS `#7756D9` (dark `#A78BFA`). Deep ink `#10271D`, body `#566359`, muted `#68736B`, hairline `#E4E9E1` (dark `#1A3D27` / `#1E293B`). Secondary text on coloured surfaces is tinted from that hue, never grey.
+- Text shades: accent colours are for fills, borders and large text. For small text use HR `#1E6B34`, Fuel `#0369A1`, POS `#5F41BD`, secondary `#566359`, slate `#475569` (WCAG AA 4.5:1). Minimum text size is 12px (`text-xs`); 11px only inside the sample dashboards.
 - Type: Plus Jakarta Sans for everything; JetBrains Mono only for real data (times, IDs, versions).
   - H1 (hero): up to 3.75rem, `tracking-[-0.035em]`, leading ~1.04.
   - H2 (section): `text-3xl sm:text-4xl lg:text-[2.75rem]`, `tracking-tight`, `textWrap: balance`.

@@ -17,7 +17,7 @@ export const WhyRavo: React.FC = () => {
       >
         {/* Section Header */}
         <div className="max-w-3xl mb-16">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#2E8B45] dark:text-[#65C94B] mb-3 block">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#1E6B34] dark:text-[#65C94B] mb-3 block">
             The Ravo Labs Philosophy
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#10271D] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
@@ -39,11 +39,11 @@ export const WhyRavo: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between mb-6">
-                    <span className="font-mono text-sm font-bold text-[#2E8B45] dark:text-[#65C94B] bg-[#E8F5EB] dark:bg-[#0F2417] px-2.5 py-1 rounded-md">
+                    <span className="font-mono text-sm font-bold text-[#1E6B34] dark:text-[#65C94B] bg-[#E8F5EB] dark:bg-[#0F2417] px-2.5 py-1 rounded-md">
                       {pillar.number}
                     </span>
                     <div className="w-10 h-10 rounded-xl bg-[#F6F8F3] dark:bg-[#1E293B] text-[#10271D] dark:text-[#F8FAFC] flex items-center justify-center">
-                      <Icon className="w-5 h-5 text-[#2E8B45] dark:text-[#65C94B]" />
+                      <Icon className="w-5 h-5 text-[#1E6B34] dark:text-[#65C94B]" />
                     </div>
                   </div>
 
@@ -55,7 +55,7 @@ export const WhyRavo: React.FC = () => {
                   </p>
                 </div>
 
-                <div className="mt-6 pt-5 border-t border-[#E4E9E1] dark:border-[#1E293B] text-[11px] font-semibold text-[#2E8B45] dark:text-[#65C94B] flex items-center gap-1.5">
+                <div className="mt-6 pt-5 border-t border-[#E4E9E1] dark:border-[#1E293B] text-xs font-semibold text-[#1E6B34] dark:text-[#65C94B] flex items-center gap-1.5">
                   <CheckCircle className="w-3.5 h-3.5" />
                   <span>Purpose-built operational architecture</span>
                 </div>
@@ -67,9 +67,9 @@ export const WhyRavo: React.FC = () => {
         {/* Operational Highlights Strip */}
         <div className="mt-12 bg-white dark:bg-[#111827] rounded-2xl border border-[#E4E9E1] dark:border-[#1E293B] p-6 lg:p-8 grid grid-cols-1 md:grid-cols-3 gap-6 divide-y md:divide-y-0 md:divide-x divide-[#E4E9E1] dark:divide-[#1E293B]">
           <div className="pt-4 md:pt-0 md:px-4 first:pl-0">
-            <span className="text-xs font-bold text-[#10271D] dark:text-[#F8FAFC] block">Zero Generic AI Slop</span>
+            <span className="text-xs font-bold text-[#10271D] dark:text-[#F8FAFC] block">Made for everyday work</span>
             <p className="text-xs text-[#566359] dark:text-[#94A3B8] mt-1 leading-relaxed">
-              Real interfaces crafted for everyday operators. No gimmicks, fabricated dashboards, or ornamental widgets.
+              Screens for the people who use them each day. The screens on this page are examples with made-up names and figures.
             </p>
           </div>
           <div className="pt-4 md:pt-0 md:px-4">

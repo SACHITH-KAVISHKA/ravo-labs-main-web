@@ -39,7 +39,7 @@ export const HowItWorks: React.FC = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="max-w-3xl mb-16">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#2E8B45] dark:text-[#65C94B] mb-3 block">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#1E6B34] dark:text-[#65C94B] mb-3 block">
             Implementation & Delivery
           </span>
           <h2 className="text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-[#10271D] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
@@ -66,10 +66,10 @@ export const HowItWorks: React.FC = () => {
                   <div>
                     {/* Step Badge */}
                     <div className="flex items-center justify-between mb-6">
-                      <div className="w-12 h-12 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E4E9E1] dark:border-slate-700 text-[#2E8B45] dark:text-[#65C94B] font-mono font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                      <div className="w-12 h-12 rounded-xl bg-white dark:bg-[#1E293B] border border-[#E4E9E1] dark:border-slate-700 text-[#1E6B34] dark:text-[#65C94B] font-mono font-bold text-sm flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
                         {st.step}
                       </div>
-                      <div className="w-10 h-10 rounded-xl bg-[#E8F5EB] dark:bg-[#278642]/20 text-[#2E8B45] dark:text-[#65C94B] flex items-center justify-center">
+                      <div className="w-10 h-10 rounded-xl bg-[#E8F5EB] dark:bg-[#278642]/20 text-[#1E6B34] dark:text-[#65C94B] flex items-center justify-center">
                         <Icon className="w-5 h-5" />
                       </div>
                     </div>
@@ -82,7 +82,7 @@ export const HowItWorks: React.FC = () => {
                     </p>
                   </div>
 
-                  <div className="mt-6 pt-4 border-t border-[#E4E9E1] dark:border-slate-800 text-[11px] font-semibold text-[#2E8B45] dark:text-[#65C94B] flex items-center gap-1.5">
+                  <div className="mt-6 pt-4 border-t border-[#E4E9E1] dark:border-slate-800 text-xs font-semibold text-[#1E6B34] dark:text-[#65C94B] flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                     <span>{st.deliverable}</span>
                   </div>
@@ -93,12 +93,12 @@ export const HowItWorks: React.FC = () => {
         </div>
 
         {/* Practical Scope Disclosure Notice */}
-        <div className="mt-10 p-4 rounded-xl bg-[#F6F8F3] dark:bg-[#111827] border border-[#E4E9E1] dark:border-slate-800 text-xs text-[#68736B] dark:text-[#94A3B8] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="mt-10 p-4 rounded-xl bg-[#F6F8F3] dark:bg-[#111827] border border-[#E4E9E1] dark:border-slate-800 text-xs text-[#566359] dark:text-[#94A3B8] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <span>
             * Note: Implementation duration, hardware bridges, and custom field onboarding depend on agreed scope and station/team scale.
           </span>
           <span className="font-semibold text-[#10271D] dark:text-[#F8FAFC] shrink-0">
-            Transparent Scoping Guaranteed
+            Scope agreed before we start
           </span>
         </div>
       </div>

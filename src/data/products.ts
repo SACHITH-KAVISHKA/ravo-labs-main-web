@@ -8,13 +8,13 @@ export const PRODUCTS_CONFIG: Record<'hr' | 'fuel' | 'pos', ProductTheme> = {
     eyebrow: 'ravoHR · Customizable HR & Payroll',
     headline: 'Payroll, people and files. All in one place.',
     description:
-      'Customizable HR and payroll for companies in any country. Your own salary, contribution and tax rules, a two-person approval check, and payslips that can never be changed once approved.',
+      'Customizable HR and payroll for companies in any country. Your own salary, contribution and tax rules, a two-person approval check, and approved payslips that are kept as a fixed record.',
     primaryCta: 'Explore ravoHR',
     secondaryCta: 'Book a Demo',
     benefits: [
       { title: 'Your rules, any country', description: 'Set up the contributions and tax rules you need. Sri Lankan EPF, ETF and APIT come ready to use.' },
       { title: 'Two-person check', description: 'The person who prepares a payroll can never approve it. Every approver must confirm.' },
-      { title: 'Locked months', description: 'Approved payslips and figures are frozen for good. Corrections go into the next month.' }
+      { title: 'Locked months', description: 'Once locked, a month cannot be reopened. Corrections go into the next month.' }
     ],
     primaryColor: '#278642',
     accentColor: '#2E8B45',
@@ -74,7 +74,7 @@ export const PRODUCTS_CONFIG: Record<'hr' | 'fuel' | 'pos', ProductTheme> = {
     cardBg: '#FFFFFF',
     isDark: false,
     status: 'Available for Guided Demo',
-    availabilityNote: 'Tested for bakeries, cafes, and quick-service dining.'
+    availabilityNote: 'Made for bakeries, cafes, and quick-service dining.'
   }
 };
 
@@ -98,8 +98,8 @@ export const PRODUCT_DETAILS: Record<'hr' | 'fuel' | 'pos', ProductDetails> = {
         iconName: 'UserCheck'
       },
       {
-        title: 'Locked months can never be changed',
-        description: 'Once a month is approved, its payslips and figures are frozen for good. Corrections go into the next month, so your records always match what was paid.',
+        title: 'Locked months stay locked',
+        description: 'Approved payslips and figures are kept as a fixed record. Only a Director can reverse an approval, and only before the month is locked. After that, corrections go into the next month.',
         iconName: 'Lock'
       },
       {
@@ -135,7 +135,7 @@ export const PRODUCT_DETAILS: Record<'hr' | 'fuel' | 'pos', ProductDetails> = {
     title: 'Ravo Fuel — Precision Station Management',
     subtitle: 'Fuel Stock, Dispenser, and Shift Reconciliation',
     summary:
-      'Built specifically for single and multi-pump fuel station operators. Eliminate daily reconciliation headaches, prevent fuel stock shrinkages, and balance attendant cash settlements.',
+      'Built specifically for single and multi-pump fuel station operators. Helps you reconcile each day, spot fuel stock losses, and balance attendant cash settlements.',
     industryTarget: 'Independent fuel stations, highway service stations, and regional fuel distribution networks.',
     keyFeatures: [
       {
@@ -181,7 +181,7 @@ export const PRODUCT_DETAILS: Record<'hr' | 'fuel' | 'pos', ProductDetails> = {
     title: 'Ravo POS — Modern Hospitality & Bakery Billing',
     subtitle: 'Point-of-Sale System for Food Businesses',
     summary:
-      'Engineered for high-volume transactions where seconds count. Ideal for bakeries, cafes, quick-service eateries, and bistros requiring intuitive touch billing and accurate order flow.',
+      'Made for busy counters. Ideal for bakeries, cafes, quick-service eateries, and bistros requiring intuitive touch billing and accurate order flow.',
     industryTarget: 'Bakeries, pastry shops, specialty coffee bars, fast-casual restaurants, and food counters.',
     keyFeatures: [
       {
@@ -211,7 +211,7 @@ export const PRODUCT_DETAILS: Record<'hr' | 'fuel' | 'pos', ProductDetails> = {
       },
       {
         title: 'Multi-Terminal Syncing',
-        description: 'Synchronize orders between takeout registers, barista counters, and table staff without latency.',
+        description: 'Synchronize orders between takeout registers, barista counters, and table staff.',
         iconName: 'Layers'
       }
     ],
@@ -287,7 +287,7 @@ export const HR_FEATURE_GROUPS: FeatureGroup[] = [
     items: [
       'Invite your HR team and choose their roles (17 permission settings)',
       'Email sign-in code for payroll users, automatic logout when idle',
-      "Platform support can open your company only with your CEO's approval, for a time limit you choose"
+      "Platform support can open your company only with your Director's approval, for a time limit you choose"
     ]
   },
   {
@@ -351,7 +351,7 @@ export const FAQ_DATA: FAQItem[] = [
     category: 'hr',
     question: 'Can a payroll be changed after it is approved?',
     answer:
-      'No. Each month runs in order: calculate, check, approve, lock. The person who prepares a payroll can never approve it, and every selected approver must confirm. Once a month is approved, its payslips and figures are frozen for good. Corrections go into the next month, so your records always match what was paid.'
+      'Not normally. Each month runs in order: calculate, check, approve, lock. The person who prepares a payroll can never approve it, and every selected approver must confirm. Approved payslips and figures are kept as a fixed record. If something is seriously wrong, a Director can reverse the approval with a written reason, but only before the month is locked. After that, corrections go into the next month.'
   },
   {
     id: 'faq-3c',
@@ -372,7 +372,7 @@ export const FAQ_DATA: FAQItem[] = [
     category: 'hr',
     question: 'How is our company data kept safe?',
     answer:
-      "Each company has its own database, and all files are stored encrypted. Payroll users sign in with an email code, sessions log out automatically when idle, and the audit log shows who changed what, and when. Platform support can open your company only with your CEO's approval, for a time limit you choose."
+      "Each company has its own database, and all files are stored encrypted. Payroll users sign in with an email code, sessions log out automatically when idle, and the audit log shows who changed what, and when. Platform support can open your company only with your Director's approval, for a time limit you choose."
   },
   {
     id: 'faq-4',
@@ -384,7 +384,7 @@ export const FAQ_DATA: FAQItem[] = [
   {
     id: 'faq-4b',
     category: 'fuel',
-    question: 'How does Ravo Fuel monitor tank ullage and prevent stock variance?',
+    question: 'How does Ravo Fuel monitor tank ullage and help find stock variance?',
     answer:
       'Ravo Fuel correlates manual dipstick entries and electronic ATG (Automatic Tank Gauge) readings with nozzle dispenser meter totalizers. It flags evaporation, temperature coefficient discrepancies, and unrecorded deliveries before shift handover sign-offs.'
   },

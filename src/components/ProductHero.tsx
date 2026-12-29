@@ -105,13 +105,13 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
           gridStroke: 'rgba(2, 132, 199, 0.08)',
           glowPrimary: 'rgba(2, 132, 199, 0.20)',
           glowSecondary: 'rgba(56, 189, 248, 0.15)',
-          eyebrowColor: 'text-[#0284C7] dark:text-[#38BDF8]',
+          eyebrowColor: 'text-[#0369A1] dark:text-[#38BDF8]',
           eyebrowBg: 'bg-[#0284C7]/10 dark:bg-[#0284C7]/20 border-[#0284C7]/30 dark:border-[#0284C7]/40',
           headlineColor: 'text-[#0F1E2E] dark:text-[#F0F9FF]',
           descColor: 'text-[#475569] dark:text-[#94A3B8]',
           benefitBg: 'bg-white/95 dark:bg-[#0C1E30]/90 border-[#E2E8F0] dark:border-[#133252] text-[#0F1E2E] dark:text-[#F0F9FF] shadow-xs',
-          benefitDesc: 'text-[#64748B] dark:text-[#94A3B8]',
-          primaryBtn: 'bg-[#0284C7] hover:bg-[#0369a1] text-white font-bold shadow-[0_4px_24px_rgba(2,132,199,0.35)]',
+          benefitDesc: 'text-[#475569] dark:text-[#94A3B8]',
+          primaryBtn: 'bg-[#0369A1] hover:bg-[#075985] text-white font-bold shadow-[0_4px_24px_rgba(2,132,199,0.35)]',
           secondaryBtn: 'border-[#E2E8F0] dark:border-[#133252] bg-white/80 dark:bg-[#0C1E30]/80 hover:bg-white dark:hover:bg-[#132B45] text-[#0F1E2E] dark:text-[#F0F9FF] backdrop-blur-sm',
           mockupShadow: 'shadow-[0_24px_64px_rgba(2,132,199,0.14)] dark:shadow-[0_24px_64px_rgba(2,132,199,0.25)]'
         };
@@ -121,12 +121,12 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
           gridStroke: 'rgba(119, 86, 217, 0.08)',
           glowPrimary: 'rgba(119, 86, 217, 0.20)',
           glowSecondary: 'rgba(167, 139, 250, 0.15)',
-          eyebrowColor: 'text-[#7756D9] dark:text-[#A78BFA]',
+          eyebrowColor: 'text-[#5F41BD] dark:text-[#A78BFA]',
           eyebrowBg: 'bg-[#7756D9]/10 dark:bg-[#7756D9]/20 border-[#7756D9]/30 dark:border-[#7756D9]/40',
           headlineColor: 'text-[#29213D] dark:text-[#FAF5FF]',
           descColor: 'text-[#584F70] dark:text-[#A79CBF]',
           benefitBg: 'bg-white/95 dark:bg-[#18102B]/90 border-[#E4E9E1] dark:border-[#2C1C4E] text-[#29213D] dark:text-[#FAF5FF] shadow-xs',
-          benefitDesc: 'text-[#68736B] dark:text-[#A79CBF]',
+          benefitDesc: 'text-[#566359] dark:text-[#A79CBF]',
           primaryBtn: 'bg-[#7756D9] hover:bg-[#6343c7] text-white font-bold shadow-[0_4px_24px_rgba(119,86,217,0.35)]',
           secondaryBtn: 'border-[#E4E9E1] dark:border-[#2C1C4E] bg-white/80 dark:bg-[#18102B]/80 hover:bg-white dark:hover:bg-[#251942] text-[#29213D] dark:text-[#FAF5FF] backdrop-blur-sm',
           mockupShadow: 'shadow-[0_24px_64px_rgba(119,86,217,0.14)] dark:shadow-[0_24px_64px_rgba(119,86,217,0.25)]'
@@ -138,12 +138,12 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
           gridStroke: 'rgba(46, 139, 69, 0.08)',
           glowPrimary: 'rgba(46, 139, 69, 0.22)',
           glowSecondary: 'rgba(101, 201, 75, 0.15)',
-          eyebrowColor: 'text-[#278642] dark:text-[#65C94B]',
+          eyebrowColor: 'text-[#1E6B34] dark:text-[#65C94B]',
           eyebrowBg: 'bg-[#278642]/10 dark:bg-[#278642]/20 border-[#278642]/30 dark:border-[#278642]/40',
           headlineColor: 'text-[#10271D] dark:text-[#F2F8F4]',
           descColor: 'text-[#566359] dark:text-[#9FB1A5]',
           benefitBg: 'bg-white/95 dark:bg-[#0D2115]/90 border-[#E4E9E1] dark:border-[#1A3D27] text-[#17251D] dark:text-[#F2F8F4] shadow-xs',
-          benefitDesc: 'text-[#68736B] dark:text-[#9FB1A5]',
+          benefitDesc: 'text-[#566359] dark:text-[#9FB1A5]',
           primaryBtn: 'bg-[#278642] hover:bg-[#206f36] text-white font-bold shadow-[0_4px_24px_rgba(39,134,66,0.35)]',
           secondaryBtn: 'border-[#E4E9E1] dark:border-[#1A3D27] bg-white/80 dark:bg-[#0D2115]/80 hover:bg-white dark:hover:bg-[#163823] text-[#17251D] dark:text-[#F2F8F4] backdrop-blur-sm',
           mockupShadow: 'shadow-[0_24px_64px_rgba(39,134,66,0.12)] dark:shadow-[0_24px_64px_rgba(39,134,66,0.25)]'
@@ -272,13 +272,12 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
                         className={`p-3 rounded-xl border text-left transition-[transform,border-color] hover:border-[#2E8B45]/40 hover:-translate-y-0.5 duration-200 ${theme.benefitBg}`}
                       >
                         <div
-                          className="flex items-center gap-1.5 text-xs font-bold mb-1"
-                          style={{ color: product.primaryColor }}
+                          className={`flex items-center gap-1.5 text-xs font-bold mb-1 ${theme.eyebrowColor}`}
                         >
                           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                          <span className="truncate">{benefit.title}</span>
+                          <span>{benefit.title}</span>
                         </div>
-                        <p className={`text-[11px] leading-snug line-clamp-2 ${theme.benefitDesc}`}>
+                        <p className={`text-xs leading-snug ${theme.benefitDesc}`}>
                           {benefit.description}
                         </p>
                       </div>
@@ -327,10 +326,10 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
               style={{ '--depth': '-14px' } as React.CSSProperties}
               className={`parallax-layer hidden md:flex items-center gap-2 absolute -top-4 -right-4 px-3.5 py-1.5 rounded-full border shadow-xl backdrop-blur-md text-xs font-semibold z-20 ${
                 activeProductId === 'fuel'
-                  ? 'bg-white/95 dark:bg-[#0C1E30]/95 border-[#0284C7]/30 dark:border-[#0284C7]/50 text-[#0284C7] dark:text-[#38BDF8]'
+                  ? 'bg-white/95 dark:bg-[#0C1E30]/95 border-[#0284C7]/30 dark:border-[#0284C7]/50 text-[#0369A1] dark:text-[#38BDF8]'
                   : activeProductId === 'pos'
-                  ? 'bg-white/95 dark:bg-[#18102B]/95 border-[#7756D9]/30 dark:border-[#7756D9]/50 text-[#7756D9] dark:text-[#A78BFA]'
-                  : 'bg-white/95 dark:bg-[#0D2115]/95 border-[#278642]/30 dark:border-[#278642]/50 text-[#278642] dark:text-[#65C94B]'
+                  ? 'bg-white/95 dark:bg-[#18102B]/95 border-[#7756D9]/30 dark:border-[#7756D9]/50 text-[#5F41BD] dark:text-[#A78BFA]'
+                  : 'bg-white/95 dark:bg-[#0D2115]/95 border-[#278642]/30 dark:border-[#278642]/50 text-[#1E6B34] dark:text-[#65C94B]'
               }`}
             >
               <Activity className="w-3.5 h-3.5" />
@@ -362,7 +361,7 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
                 <span className="font-bold text-xs block leading-tight text-[#0F172A] dark:text-[#F8FAFC]">
                   {currentProduct.name} Engine
                 </span>
-                <span className="text-[11px] text-neutral-500 dark:text-neutral-400 block leading-tight mt-0.5">
+                <span className="text-xs text-neutral-500 dark:text-neutral-400 block leading-tight mt-0.5">
                   {currentProduct.availabilityNote}
                 </span>
               </div>
@@ -387,9 +386,9 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
                 subtitle: 'HR & Payroll in One Place',
                 icon: Users,
                 activeBorder: 'border-2 border-[#278642] dark:border-[#2E8B45] ring-2 ring-[#278642]/20 dark:ring-[#2E8B45]/30 shadow-md bg-white dark:bg-[#0D2115]',
-                activeIconBg: 'bg-[#E8F5EB] dark:bg-[#163823] text-[#278642] dark:text-[#65C94B] border border-[#278642]/20 dark:border-[#278642]/40',
-                activeSubtitle: 'text-[#278642] dark:text-[#65C94B] font-semibold',
-                activeBadge: 'bg-[#E8F5EB] dark:bg-[#163823] text-[#278642] dark:text-[#65C94B] border-[#278642]/30 dark:border-[#278642]/50',
+                activeIconBg: 'bg-[#E8F5EB] dark:bg-[#163823] text-[#1E6B34] dark:text-[#65C94B] border border-[#278642]/20 dark:border-[#278642]/40',
+                activeSubtitle: 'text-[#1E6B34] dark:text-[#65C94B] font-semibold',
+                activeBadge: 'bg-[#E8F5EB] dark:bg-[#163823] text-[#1E6B34] dark:text-[#65C94B] border-[#278642]/30 dark:border-[#278642]/50',
                 progressBg: 'bg-[#278642] dark:bg-[#65C94B]',
                 progressTrack: 'bg-[#278642]/20 dark:bg-[#65C94B]/20'
               },
@@ -399,9 +398,9 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
                 subtitle: 'Station Operations Platform',
                 icon: Fuel,
                 activeBorder: 'border-2 border-[#0284C7] ring-2 ring-[#0284C7]/20 dark:ring-[#0284C7]/30 shadow-md bg-white dark:bg-[#0C1E30]',
-                activeIconBg: 'bg-[#EFF6FF] dark:bg-[#081F33] text-[#0284C7] dark:text-[#38BDF8] border border-[#0284C7]/20 dark:border-[#0284C7]/40',
-                activeSubtitle: 'text-[#0284C7] dark:text-[#38BDF8] font-semibold',
-                activeBadge: 'bg-[#EFF6FF] dark:bg-[#081F33] text-[#0284C7] dark:text-[#38BDF8] border-[#0284C7]/30 dark:border-[#0284C7]/50',
+                activeIconBg: 'bg-[#EFF6FF] dark:bg-[#081F33] text-[#0369A1] dark:text-[#38BDF8] border border-[#0284C7]/20 dark:border-[#0284C7]/40',
+                activeSubtitle: 'text-[#0369A1] dark:text-[#38BDF8] font-semibold',
+                activeBadge: 'bg-[#EFF6FF] dark:bg-[#081F33] text-[#0369A1] dark:text-[#38BDF8] border-[#0284C7]/30 dark:border-[#0284C7]/50',
                 progressBg: 'bg-[#0284C7] dark:bg-[#38BDF8]',
                 progressTrack: 'bg-[#0284C7]/20 dark:bg-[#38BDF8]/20'
               },
@@ -411,9 +410,9 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
                 subtitle: 'Bakery & Food Sales',
                 icon: ShoppingBag,
                 activeBorder: 'border-2 border-[#7756D9] ring-2 ring-[#7756D9]/20 dark:ring-[#7756D9]/30 shadow-md bg-white dark:bg-[#18102B]',
-                activeIconBg: 'bg-[#F3EEFF] dark:bg-[#231540] text-[#7756D9] dark:text-[#A78BFA] border border-[#7756D9]/20 dark:border-[#7756D9]/40',
-                activeSubtitle: 'text-[#7756D9] dark:text-[#A78BFA] font-semibold',
-                activeBadge: 'bg-[#F3EEFF] dark:bg-[#231540] text-[#7756D9] dark:text-[#A78BFA] border-[#7756D9]/30 dark:border-[#7756D9]/50',
+                activeIconBg: 'bg-[#F3EEFF] dark:bg-[#231540] text-[#5F41BD] dark:text-[#A78BFA] border border-[#7756D9]/20 dark:border-[#7756D9]/40',
+                activeSubtitle: 'text-[#5F41BD] dark:text-[#A78BFA] font-semibold',
+                activeBadge: 'bg-[#F3EEFF] dark:bg-[#231540] text-[#5F41BD] dark:text-[#A78BFA] border-[#7756D9]/30 dark:border-[#7756D9]/50',
                 progressBg: 'bg-[#7756D9] dark:bg-[#A78BFA]',
                 progressTrack: 'bg-[#7756D9]/20 dark:bg-[#A78BFA]/20'
               }
@@ -440,7 +439,7 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
                       className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform ${
                         isActive
                           ? `${tab.activeIconBg} scale-105 shadow-xs`
-                          : 'bg-slate-100 dark:bg-slate-800 text-[#64748B] dark:text-slate-400 group-hover:scale-105'
+                          : 'bg-slate-100 dark:bg-slate-800 text-[#475569] dark:text-slate-400 group-hover:scale-105'
                       }`}
                     >
                       <Icon className="w-5 h-5" />
@@ -451,7 +450,7 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
                       </span>
                       <span
                         className={`text-xs block leading-tight truncate transition-colors ${
-                          isActive ? tab.activeSubtitle : 'text-[#64748B] dark:text-[#94A3B8]'
+                          isActive ? tab.activeSubtitle : 'text-[#475569] dark:text-[#94A3B8]'
                         }`}
                       >
                         {tab.subtitle}
@@ -462,7 +461,7 @@ export const ProductHero: React.FC<ProductHeroProps> = ({
                   {/* Active Indicator Badge */}
                   {isActive && (
                     <span
-                      className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border shrink-0 animate-in fade-in duration-150 ${tab.activeBadge}`}
+                      className={`text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border shrink-0 animate-in fade-in duration-150 ${tab.activeBadge}`}
                     >
                       Active
                     </span>

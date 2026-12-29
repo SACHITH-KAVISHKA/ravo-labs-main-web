@@ -37,7 +37,7 @@ export const POSFeatureSection: React.FC<POSFeatureSectionProps> = ({ onOpenDemo
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold text-[#7756D9] dark:text-[#A78BFA] bg-[#F3EEFF] dark:bg-[#231540] border border-[#7756D9]/20 dark:border-[#7756D9]/40 mb-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold text-[#5F41BD] dark:text-[#A78BFA] bg-[#F3EEFF] dark:bg-[#231540] border border-[#7756D9]/20 dark:border-[#7756D9]/40 mb-3">
             <ShoppingBag className="w-3.5 h-3.5" />
             <span>Ravo POS · Bakery, Café & Restaurant Point-of-Sale</span>
           </div>
@@ -60,7 +60,7 @@ export const POSFeatureSection: React.FC<POSFeatureSectionProps> = ({ onOpenDemo
             <div className="space-y-4">
               {posDetails.keyFeatures.map((feat, idx) => (
                 <div key={idx} className="flex items-start gap-3 p-3 rounded-xl hover:bg-[#F7F4FF] dark:hover:bg-[#18102B] transition-colors">
-                  <div className="w-8 h-8 rounded-lg bg-[#F3EEFF] dark:bg-[#231540] text-[#7756D9] dark:text-[#A78BFA] flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-8 h-8 rounded-lg bg-[#F3EEFF] dark:bg-[#231540] text-[#5F41BD] dark:text-[#A78BFA] flex items-center justify-center shrink-0 mt-0.5">
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>

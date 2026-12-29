@@ -39,7 +39,7 @@ export const FAQSection: React.FC = () => {
       >
         {/* Header */}
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="text-xs font-bold uppercase tracking-wider text-[#2E8B45] dark:text-[#65C94B] mb-3 block">
+          <span className="text-xs font-bold uppercase tracking-wider text-[#1E6B34] dark:text-[#65C94B] mb-3 block">
             Frequently Asked Questions
           </span>
           <h2 className="text-3xl sm:text-4xl font-extrabold text-[#10271D] dark:text-[#F8FAFC] tracking-tight leading-[1.15]" style={{ textWrap: 'balance' }}>
@@ -79,10 +79,10 @@ export const FAQSection: React.FC = () => {
               >
                 <span>{cat.label}</span>
                 <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded-full font-mono ${
+                  className={`text-xs px-1.5 py-0.5 rounded-full font-mono ${
                     isSelected
-                      ? 'bg-white/20 text-white'
-                      : 'bg-black/5 dark:bg-white/10 text-[#68736B] dark:text-[#94A3B8]'
+                      ? 'bg-black/20 text-white'
+                      : 'bg-black/5 dark:bg-white/10 text-[#566359] dark:text-[#94A3B8]'
                   }`}
                 >
                   {count}
@@ -111,8 +111,8 @@ export const FAQSection: React.FC = () => {
                 >
                   <span>{faq.question}</span>
                   <div
-                    className={`w-7 h-7 rounded-full bg-[#F6F8F3] dark:bg-[#1E293B] text-[#68736B] dark:text-[#94A3B8] flex items-center justify-center shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'rotate-180 bg-[#E8F5EB] dark:bg-[#278642]/30 text-[#278642] dark:text-[#65C94B]' : ''
+                    className={`w-7 h-7 rounded-full bg-[#F6F8F3] dark:bg-[#1E293B] text-[#566359] dark:text-[#94A3B8] flex items-center justify-center shrink-0 transition-transform duration-200 ${
+                      isOpen ? 'rotate-180 bg-[#E8F5EB] dark:bg-[#278642]/30 text-[#1E6B34] dark:text-[#65C94B]' : ''
                     }`}
                   >
                     <ChevronDown className="w-4 h-4" />

@@ -1,7 +1,9 @@
-import React, { useState } from 'react';
-import { ArrowUp, Mail, Shield, FileText, CheckCircle2 } from 'lucide-react';
+import React from 'react';
+import { ArrowUp, Mail, CheckCircle2 } from 'lucide-react';
 import { ProductId } from '../types';
-import { LegalModal } from './LegalModal';
+import { SALES_EMAIL } from '../utils/demoApi';
+import { COMPANY } from '../data/company';
+import { POLICIES } from '../data/policies';
 
 interface SiteFooterProps {
   onSelectProduct: (id: ProductId) => void;
@@ -9,16 +11,8 @@ interface SiteFooterProps {
 }
 
 export const SiteFooter: React.FC<SiteFooterProps> = ({ onSelectProduct, onOpenDemo }) => {
-  const [isLegalOpen, setIsLegalOpen] = useState<boolean>(false);
-  const [legalTab, setLegalTab] = useState<'privacy' | 'terms'>('privacy');
-
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
-  const openLegal = (tab: 'privacy' | 'terms') => {
-    setLegalTab(tab);
-    setIsLegalOpen(true);
   };
 
   return (
@@ -40,7 +34,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onSelectProduct, onOpenD
               Ravo Labs builds connected business software that makes everyday operations simpler. Purpose-built systems for human resources, fuel station operations, and point-of-sale retail.
             </p>
 
-            <div className="pt-2 flex items-center gap-2 text-[11px] text-[#65C94B]">
+            <div className="pt-2 flex items-center gap-2 text-xs text-[#65C94B]">
               <CheckCircle2 className="w-3.5 h-3.5" />
               <span>Independent Software Engineering Company</span>
             </div>
@@ -48,7 +42,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onSelectProduct, onOpenD
 
           {/* Product Links Column (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">
+            <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block">
               Core Products
             </span>
             <ul className="space-y-2.5">
@@ -59,7 +53,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onSelectProduct, onOpenD
                   className="w-full text-left hover:text-[#65C94B] transition-colors flex items-center justify-between group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#65C94B] rounded"
                 >
                   <span className="font-semibold text-white">ravoHR</span>
-                  <span className="text-[10px] text-neutral-400">HR & Payroll</span>
+                  <span className="text-xs text-neutral-400">HR & Payroll</span>
                 </button>
               </li>
               <li>
@@ -69,7 +63,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onSelectProduct, onOpenD
                   className="w-full text-left hover:text-[#38BDF8] transition-colors flex items-center justify-between group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#38BDF8] rounded"
                 >
                   <span className="font-semibold text-white">Ravo Fuel</span>
-                  <span className="text-[10px] text-neutral-400">Station Operations</span>
+                  <span className="text-xs text-neutral-400">Station Operations</span>
                 </button>
               </li>
               <li>
@@ -79,13 +73,13 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onSelectProduct, onOpenD
                   className="w-full text-left hover:text-[#A78BFA] transition-colors flex items-center justify-between group focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#A78BFA] rounded"
                 >
                   <span className="font-semibold text-white">Ravo POS</span>
-                  <span className="text-[10px] text-neutral-400">Bakery & Food Sales</span>
+                  <span className="text-xs text-neutral-400">Bakery & Food Sales</span>
                 </button>
               </li>
               <li>
                 <a
                   href="#roadmap"
-                  className="hover:text-white transition-colors text-neutral-400 text-[11px] block pt-1"
+                  className="hover:text-white transition-colors text-neutral-400 text-xs block pt-1"
                 >
                   → View Product Status & Roadmap
                 </a>
@@ -93,7 +87,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onSelectProduct, onOpenD
               <li>
                 <a
                   href="#pricing"
-                  className="hover:text-white transition-colors text-neutral-400 text-[11px] block"
+                  className="hover:text-white transition-colors text-neutral-400 text-xs block"
                 >
                   → ravoHR Pricing
                 </a>
@@ -103,7 +97,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onSelectProduct, onOpenD
 
           {/* Solutions & Company Column (2 cols) */}
           <div className="lg:col-span-2 space-y-3">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">
+            <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block">
               Company & Process
             </span>
             <ul className="space-y-2 text-neutral-300">
@@ -123,11 +117,6 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onSelectProduct, onOpenD
                 </a>
               </li>
               <li>
-                <a href="#testimonials" className="hover:text-white transition-colors">
-                  Customer Reviews
-                </a>
-              </li>
-              <li>
                 <a href="#faq" className="hover:text-white transition-colors">
                   FAQ
                 </a>
@@ -137,7 +126,7 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onSelectProduct, onOpenD
 
           {/* Consultation & Demo Action Column (3 cols) */}
           <div className="lg:col-span-3 space-y-3">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-neutral-400 block">
+            <span className="text-xs font-bold uppercase tracking-wider text-neutral-400 block">
               Get Started
             </span>
             <p className="text-neutral-300 text-xs leading-relaxed">
@@ -149,9 +138,14 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onSelectProduct, onOpenD
             >
               Schedule Guided Demo
             </button>
-            <div className="pt-2 text-[11px] text-neutral-400 flex items-center gap-1.5">
+            <div className="pt-2 text-xs text-neutral-400 flex items-center gap-1.5">
               <Mail className="w-3.5 h-3.5 text-[#65C94B]" />
-              <span>contact@ravolabs.com</span>
+              <a
+                href={`mailto:${SALES_EMAIL}`}
+                className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#65C94B] rounded"
+              >
+                {SALES_EMAIL}
+              </a>
             </div>
           </div>
         </div>
@@ -159,26 +153,21 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onSelectProduct, onOpenD
 
       {/* Bottom Bar */}
       <div className="border-t border-neutral-800/80 bg-[#0c1e16] py-6">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-400">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-4 text-xs text-neutral-400">
           <div>
-            <span>© {new Date().getFullYear()} Ravo Labs. All rights reserved. Designed with precision for real operations.</span>
+            <span>© {new Date().getFullYear()} {COMPANY.legalName}. All rights reserved.</span>
           </div>
 
-          <div className="flex items-center gap-6">
-            <button
-              type="button"
-              onClick={() => openLegal('privacy')}
-              className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#65C94B] rounded"
-            >
-              Privacy Policy
-            </button>
-            <button
-              type="button"
-              onClick={() => openLegal('terms')}
-              className="hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#65C94B] rounded"
-            >
-              Terms & Conditions
-            </button>
+          <nav aria-label="Policies" className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            {POLICIES.map((policy) => (
+              <a
+                key={policy.id}
+                href={policy.path}
+                className="inline-flex min-h-6 items-center hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#65C94B] rounded"
+              >
+                {policy.title}
+              </a>
+            ))}
             <button
               type="button"
               onClick={scrollToTop}
@@ -188,16 +177,9 @@ export const SiteFooter: React.FC<SiteFooterProps> = ({ onSelectProduct, onOpenD
               <span>Back to top</span>
               <ArrowUp className="w-3 h-3" />
             </button>
-          </div>
+          </nav>
         </div>
       </div>
-
-      {/* Accessible Operational Legal / Privacy Modal */}
-      <LegalModal
-        isOpen={isLegalOpen}
-        onClose={() => setIsLegalOpen(false)}
-        initialTab={legalTab}
-      />
     </footer>
   );
 };

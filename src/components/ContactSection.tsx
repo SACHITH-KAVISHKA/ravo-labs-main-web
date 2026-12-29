@@ -49,10 +49,10 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             <ul className="pt-2 space-y-3">
               {[
                 { icon: Clock, title: 'One question at a time', text: 'Five quick taps and you are done.' },
-                { icon: MailCheck, title: 'Instant confirmation', text: 'A copy of your request lands in your inbox.' }
+                { icon: MailCheck, title: 'Confirmation by email', text: 'A copy of your request lands in your inbox.' }
               ].map(({ icon: Icon, title, text }) => (
                 <li key={title} className="flex items-start gap-3">
-                  <span className="w-10 h-10 rounded-xl bg-white dark:bg-[#111827] border border-[#E4E9E1] dark:border-[#1E293B] text-[#278642] dark:text-[#65C94B] flex items-center justify-center shrink-0">
+                  <span className="w-10 h-10 rounded-xl bg-white dark:bg-[#111827] border border-[#E4E9E1] dark:border-[#1E293B] text-[#1E6B34] dark:text-[#65C94B] flex items-center justify-center shrink-0">
                     <Icon className="w-5 h-5" aria-hidden="true" />
                   </span>
                   <span>
@@ -64,11 +64,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </ul>
 
             <div className="bg-white dark:bg-[#111827] rounded-2xl border border-[#E4E9E1] dark:border-[#1E293B] p-4 flex items-center gap-3">
-              <span className="w-10 h-10 rounded-xl bg-[#EAF6EC] dark:bg-[#65C94B]/10 text-[#278642] dark:text-[#65C94B] flex items-center justify-center shrink-0">
+              <span className="w-10 h-10 rounded-xl bg-[#EAF6EC] dark:bg-[#65C94B]/10 text-[#1E6B34] dark:text-[#65C94B] flex items-center justify-center shrink-0">
                 <Mail className="w-5 h-5" aria-hidden="true" />
               </span>
               <div>
-                <span className="block text-xs font-semibold text-[#68736B] dark:text-[#94A3B8]">Prefer email?</span>
+                <span className="block text-xs font-semibold text-[#566359] dark:text-[#94A3B8]">Prefer email?</span>
                 <a
                   href={`mailto:${SALES_EMAIL}`}
                   className="text-sm font-semibold text-[#10271D] dark:text-[#F8FAFC] hover:text-[#278642] dark:hover:text-[#65C94B] transition-colors"

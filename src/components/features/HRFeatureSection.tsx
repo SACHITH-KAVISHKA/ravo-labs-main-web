@@ -80,10 +80,10 @@ export const HRFeatureSection: React.FC<HRFeatureSectionProps> = ({ onOpenDemo }
     {
       step: 4,
       title: '04. Lock, Pay & Report',
-      desc: 'Approved months are frozen for good. Print payslips, send the bank transfer sheet and file EPF and ETF reports.',
+      desc: 'Approved months are kept as a fixed record. Print payslips, send the bank transfer sheet and file EPF and ETF reports.',
       highlight: 'Locked Payroll Month',
       cards: [
-        { title: 'Locked Months', text: 'Payslips and figures can never be changed. Corrections go into the next month, so records match what was paid.' },
+        { title: 'Locked Months', text: 'Once locked, a month cannot be reopened. Corrections go into the next month.' },
         { title: 'Payslips Your Way', text: 'Custom payslip layout, dot-matrix printing, and a prepared-by signature by hand or electronic.' },
         { title: 'Reports & Exports', text: 'Salary summary, bank transfer sheet and statutory reports, plus Excel, CSV and PDF exports.' }
       ]
@@ -101,7 +101,7 @@ export const HRFeatureSection: React.FC<HRFeatureSectionProps> = ({ onOpenDemo }
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Top Header */}
         <div className="max-w-3xl mb-12">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold text-[#278642] dark:text-[#65C94B] bg-[#E8F5EB] dark:bg-[#163823] border border-[#278642]/20 dark:border-[#278642]/40 mb-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-semibold text-[#1E6B34] dark:text-[#65C94B] bg-[#E8F5EB] dark:bg-[#163823] border border-[#278642]/20 dark:border-[#278642]/40 mb-3">
             <Users className="w-3.5 h-3.5" />
             <span>ravoHR · Customizable HR & Payroll</span>
           </div>
@@ -121,7 +121,7 @@ export const HRFeatureSection: React.FC<HRFeatureSectionProps> = ({ onOpenDemo }
                 Calculate, check, approve, lock
               </h3>
             </div>
-            <span className="text-xs text-[#68736B] dark:text-[#9FB1A5] font-mono">
+            <span className="text-xs text-[#566359] dark:text-[#9FB1A5] font-mono">
               Step {activeWorkflowStep} of {workflowSteps.length} Selected
             </span>
           </div>
@@ -143,7 +143,7 @@ export const HRFeatureSection: React.FC<HRFeatureSectionProps> = ({ onOpenDemo }
                 >
                   <span
                     className={`text-xs font-bold block mb-1 transition-colors ${
-                      isSelected ? 'text-[#278642] dark:text-[#65C94B]' : 'text-[#68736B] dark:text-[#9FB1A5]'
+                      isSelected ? 'text-[#1E6B34] dark:text-[#65C94B]' : 'text-[#566359] dark:text-[#9FB1A5]'
                     }`}
                   >
                     {ws.title}
@@ -151,7 +151,7 @@ export const HRFeatureSection: React.FC<HRFeatureSectionProps> = ({ onOpenDemo }
                   <p className="text-xs text-[#17251D] dark:text-[#F8FAFC] leading-relaxed line-clamp-3">
                     {ws.desc}
                   </p>
-                  <div className="mt-3 pt-2 border-t border-slate-100 dark:border-[#1A3D27] flex items-center justify-between text-[11px] font-semibold text-[#278642] dark:text-[#65C94B]">
+                  <div className="mt-3 pt-2 border-t border-slate-100 dark:border-[#1A3D27] flex items-center justify-between text-xs font-semibold text-[#1E6B34] dark:text-[#65C94B]">
                     <span>{ws.highlight}</span>
                     <ChevronRight className={`w-3.5 h-3.5 transition-transform duration-200 ${isSelected ? 'translate-x-0.5' : ''}`} />
                   </div>
@@ -218,7 +218,7 @@ export const HRFeatureSection: React.FC<HRFeatureSectionProps> = ({ onOpenDemo }
                   className="p-5 rounded-2xl bg-[#F6F8F3] dark:bg-[#0D2115] border border-[#E4E9E1] dark:border-[#1A3D27] hover:border-[#278642]/40 dark:hover:border-[#2E8B45] transition-colors"
                 >
                   <div className="flex items-center gap-2.5 mb-3">
-                    <div className="w-8 h-8 rounded-lg bg-[#E8F5EB] dark:bg-[#163823] text-[#278642] dark:text-[#65C94B] flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-lg bg-[#E8F5EB] dark:bg-[#163823] text-[#1E6B34] dark:text-[#65C94B] flex items-center justify-center shrink-0">
                       <Icon className="w-4 h-4" />
                     </div>
                     <h4 className="text-sm font-bold text-[#10271D] dark:text-[#F8FAFC]">{group.title}</h4>
@@ -226,7 +226,7 @@ export const HRFeatureSection: React.FC<HRFeatureSectionProps> = ({ onOpenDemo }
                   <ul className="space-y-1.5">
                     {group.items.map((item) => (
                       <li key={item} className="flex items-start gap-2 text-xs text-[#566359] dark:text-[#9FB1A5] leading-relaxed">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#278642] dark:text-[#65C94B] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#1E6B34] dark:text-[#65C94B] shrink-0 mt-0.5" />
                         <span>{item}</span>
                       </li>
                     ))}
