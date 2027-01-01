@@ -14,10 +14,7 @@ import {
 import { ProductId } from '../types';
 import { PRODUCTS_CONFIG } from '../data/products';
 import { ThemeToggle } from './ThemeToggle';
-import { HeaderLights, LogoSantaHat } from './ChristmasDecor';
-import { isChristmasSeason } from '../utils/season';
-
-const CHRISTMAS = isChristmasSeason();
+import { SeasonalGarland } from './SeasonalDecor';
 
 interface SiteHeaderProps {
   onSelectProduct: (id: ProductId) => void;
@@ -168,7 +165,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
           : 'bg-white/70 dark:bg-[#0B0F17]/60 border-[#E4E9E1]/50 dark:border-white/[0.04] py-3'
       }`}
     >
-      {CHRISTMAS && <HeaderLights />}
+      <SeasonalGarland />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-6">
           {/* Zone 1: Brand Wordmark & Symbol */}
@@ -189,7 +186,6 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({ onSelectProduct, onOpenD
                 height={48}
                 className="h-11 sm:h-12 w-auto object-contain"
               />
-              {CHRISTMAS && <LogoSantaHat />}
             </span>
           </a>
 

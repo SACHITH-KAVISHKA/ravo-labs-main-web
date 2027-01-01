@@ -29,6 +29,7 @@ Consolidated from the project skills in `.claude/skills/` (frontend-design, web-
 - Animate `transform`, `opacity`, `filter` only. Never `transition: all` in new code; list properties.
 - One orchestrated moment per surface: the hero entrance (`.hero-enter` with `--d` delays). Sections use the existing once-only scroll reveal (`useScrollReveal` + `.reveal-init/.reveal-visible`).
 - Pointer effects (spotlight via `trackPointer` from `src/utils/pointer.ts`, hero parallax) only on `(hover: hover)` devices.
+- Seasonal decorations live in `src/components/SeasonalDecor.tsx`, dates in `src/utils/season.ts` (Vesak and Deepavali need new dates each year). Preview in dev with `/?season=new-year|avurudu|vesak|deepavali|none`.
 - Counters (`useCountUp`) run once when entering the viewport and show the final value immediately under reduced motion.
 - Every looping or ambient animation must stop under `prefers-reduced-motion: reduce` (global override in `index.css`).
 - Press feedback: `active:scale-[0.98]` on buttons; arrows nudge `translate-x-1` on hover.

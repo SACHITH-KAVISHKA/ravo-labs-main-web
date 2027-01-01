@@ -18,12 +18,9 @@ import { ContactSection } from './components/ContactSection';
 import { SiteFooter } from './components/SiteFooter';
 import { DemoRequestModal } from './components/DemoRequestModal';
 import { ProductScrollIndicator } from './components/ProductScrollIndicator';
-import { SantaSleigh, Snowfall } from './components/ChristmasDecor';
-import { isChristmasSeason } from './utils/season';
+import { SeasonalDrift } from './components/SeasonalDecor';
 import { PolicyPage } from './components/PolicyPage';
 import { policyAtPath } from './data/policies';
-
-const CHRISTMAS = isChristmasSeason();
 
 function AppContent() {
   const [activeProductId, setActiveProductId] = useState<ProductId>('hr');
@@ -137,12 +134,8 @@ function AppContent() {
         onOpenDemo={handleOpenDemoModal}
       />
 
-      {CHRISTMAS && (
-        <>
-          <Snowfall />
-          <SantaSleigh />
-        </>
-      )}
+      {/* Seasonal confetti or petals (nothing on ordinary days) */}
+      <SeasonalDrift />
 
       {/* Floating Side Progress Indicator for Product Sections (HR, Fuel, POS) */}
       <ProductScrollIndicator />

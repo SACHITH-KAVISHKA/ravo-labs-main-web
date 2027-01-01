@@ -408,53 +408,31 @@ html.dark input, html.dark textarea { caret-color: #65C94B; }
   to { opacity: 1; transform: none; }
 }
 
-/* Christmas (1 Dec – 6 Jan, see utils/season.ts) */
-/* Santa's sleigh crosses the screen in 14s, then rests off-screen until the next pass. */
-.xmas-flight { animation: xmasFly 34s linear infinite; animation-delay: 2.5s; transform: translateX(-110%); will-change: transform; }
-@keyframes xmasFly {
-  0% { transform: translateX(-110%); }
-  42% { transform: translateX(calc(100vw + 10%)); }
-  100% { transform: translateX(calc(100vw + 10%)); }
+/* Seasonal decorations (dates in utils/season.ts, markup in SeasonalDecor.tsx) */
+.season-sway { transform-origin: 50% 0; animation: seasonSway 4s ease-in-out infinite; }
+@keyframes seasonSway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
 }
-.xmas-bob { animation: xmasBob 3.2s ease-in-out infinite; }
-@keyframes xmasBob {
-  0%, 100% { transform: translateY(0) rotate(-2deg); }
-  50% { transform: translateY(-22px) rotate(1deg); }
-}
-/* Snow */
-.xmas-flake {
+/* Confetti and petals fall twice, then stop off-screen */
+.season-piece {
   position: absolute;
-  top: -12px;
-  border-radius: 9999px;
-  background: #ffffff;
-  box-shadow: 0 1px 3px rgba(84, 116, 140, 0.45);
-  opacity: 0.9;
-  animation-name: xmasSnow;
+  top: -20px;
+  animation-name: seasonFall;
   animation-timing-function: linear;
-  animation-iteration-count: infinite;
+  animation-iteration-count: 2;
+  animation-fill-mode: both;
 }
-@keyframes xmasSnow {
-  from { transform: translate3d(0, 0, 0); }
-  to { transform: translate3d(var(--drift, 0px), 105vh, 0); }
-}
-
-/* Header lights twinkle; the logo hat gives a small jiggle on hover */
-.xmas-bulb { animation: xmasTwinkle 1.8s ease-in-out infinite; box-shadow: 0 3px 8px -2px currentColor; }
-@keyframes xmasTwinkle {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.35; }
-}
-.xmas-hat { transform: rotate(-16deg); transform-origin: 30% 90%; transition: transform 400ms var(--ease-out-expo); }
-@media (hover: hover) {
-  a:hover .xmas-hat { transform: rotate(-24deg) translateY(-2px); }
+@keyframes seasonFall {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(var(--drift, 0px), calc(100vh + 40px), 0) rotate(var(--spin, 360deg)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .xmas-flight,
-  .xmas-snow {
+  .season-drift {
     display: none !important;
   }
-  .xmas-bulb {
+  .season-sway {
     animation: none !important;
   }
   *,
